@@ -1,5 +1,3 @@
-## Design principles
-
 ### Performance challenges
 
 Most serialization frameworks treat object graphs as black boxes that
