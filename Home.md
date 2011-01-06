@@ -4,8 +4,6 @@ target format. This project is focused on fostering a *DWIM* and
 intuitive usage pattern for the end-user's benefit, without
 sacrificing run time performance.
 
-You can read more about the [[design principles|Design]] behind Salat.
-
 The following pages may be helpful in getting started:
 
 - The [[Quick Start guide|Quick start]] will help you get up and running in a hurry.
