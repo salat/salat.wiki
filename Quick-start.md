@@ -67,6 +67,14 @@ As with SBT, you must add the Maven repos to your `pom.xml` like so:
         <!-- ...other repositories... -->
     </repositories>
 
+Salat can then be added as a dependency:
+
+    <dependency>
+        <groupId>com.bumnetworks</groupId>
+        <artifactId>salat_2.8.1</artifactId> <!-- or _2.8.0 -->
+        <version>0.0.2</version>
+    </dependency>
+
 ### First steps
 
 First we'll set up some sample classes; then, we'll work through some
