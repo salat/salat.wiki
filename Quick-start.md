@@ -43,7 +43,7 @@ in your project.
 
 Then, add the dependency:
 
-    val salat = "com.bumnetworks" %% "salat" % "0.0.2" // latest version at time of this writing
+    val salat = "com.bumnetworks" %% "salat" % "0.0.3" // latest version at time of this writing
 
 After this, you must run `sbt update` (or `sbt +update` if you're
 cross-compiling) and you're ready to roll!
@@ -72,7 +72,7 @@ Salat can then be added as a dependency:
     <dependency>
         <groupId>com.bumnetworks</groupId>
         <artifactId>salat_2.8.1</artifactId> <!-- or _2.8.0 -->
-        <version>0.0.2</version>
+        <version>0.0.3</version>
     </dependency>
 
 ### First steps
