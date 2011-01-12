@@ -86,7 +86,7 @@ showcasing basic operations is taken from the bottom of
 To run this example, you can create your own project, or clone Salat
 from GitHub like so:
 
-    % git clone git://github.com/maxaf/salat.git
+    % git clone git://github.com/novus/salat.git
 
 After this, `cd` into the newly created `salat` directory, execute
 `sbt update`, and then enter the REPL by running `sbt console`.
