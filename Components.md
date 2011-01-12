@@ -25,7 +25,7 @@ is rather meant to be used as an `implicit val` which can be picked up
 by Salat's actual entry points.
 
 For example, the `grater[X]` function (which you get when you import
-`com.bumnetworks.salat._`) expects to find an `implicit Context` in
+`com.novus.salat._`) expects to find an `implicit Context` in
 the call site's scope. Having a context which knows about all
 available `Grater`s is useful because repeated requests for a `Grater`
 which has already been instantiated will return the same instance.
@@ -60,11 +60,11 @@ The simplest and most common way of finding a `Grater` instance is by
 calling the `grater[X]` function. For example, given a `case class
 Widget`:
 
-    import com.bumnetworks.salat._
+    import com.novus.salat._
 
     // Provides implicit Context instance. Don't import this if you
     // have defined a custom Context in one of your own imports.
-    import com.bumnetworks.salat.global._
+    import com.novus.salat.global._
 
     case class Widget(name: String)
     val g = grater[Widget]

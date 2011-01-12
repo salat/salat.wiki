@@ -43,7 +43,7 @@ in your project.
 
 Then, add the dependency:
 
-    val salat = "com.bumnetworks" %% "salat" % "0.0.3" // latest version at time of this writing
+    val salat = "com.novus" %% "salat" % "0.0.4" // latest version at time of this writing
 
 After this, you must run `sbt update` (or `sbt +update` if you're
 cross-compiling) and you're ready to roll!
@@ -70,9 +70,9 @@ As with SBT, you must add the Maven repos to your `pom.xml` like so:
 Salat can then be added as a dependency:
 
     <dependency>
-        <groupId>com.bumnetworks</groupId>
+        <groupId>com.novus</groupId>
         <artifactId>salat_2.8.1</artifactId> <!-- or _2.8.0 -->
-        <version>0.0.3</version>
+        <version>0.0.4</version>
     </dependency>
 
 ### First steps
@@ -119,13 +119,13 @@ salat is useful when serializing user-defined case classes.
 
 Two imports are necessary for general Salat usage.
 
-    import com.bumnetworks.salat._
+    import com.novus.salat._
 
 This first one will get you most externally useful Salat classes plus
 a couple of utility functions (such as `grater[X]`. Next, get the
 implicit global context:
 
-    import com.bumnetworks.salat.global._
+    import com.novus.salat.global._
 
 One useful import to have is Casbah's blanket import. It'll provide
 you with convenient implicit conversions that ease interaction with
@@ -137,7 +137,7 @@ Lastly, for this particular example, if you're following along in the
 REPL from within a Salat source checkout, get the model classes from
 `src/test/scala/salat/TestModel.scala`:
 
-    import com.bumnetworks.salat.test.model._
+    import com.novus.salat.test.model._
 
 #### Serialize an object
 
@@ -149,12 +149,12 @@ and `Employee` classes described above. Let's create a sample object
 graph:
 
     scala> val company = evil_empire
-    company: com.bumnetworks.salat.test.model.Company = Company(Evil Empire, Inc., ...
+    company: com.novus.salat.test.model.Company = Company(Evil Empire, Inc., ...
 
 Now, let's convert this object to a `DBObject`:
 
     scala> val dbo = grater[Company].asDBObject(company)
-    dbo: com.mongodb.casbah.Imports.DBObject = { "_typeHint" : "com.bumnetworks.salat.test.model.Company" , "name" : "Evil Empire, Inc." , ...
+    dbo: com.mongodb.casbah.Imports.DBObject = { "_typeHint" : "com.novus.salat.test.model.Company" , "name" : "Evil Empire, Inc." , ...
 
 That's it! What you get back is a bare `DBObject` (usually an instance
 of `BasicDBObject`), which you can insert into MongoDB or simply call
@@ -168,6 +168,6 @@ above as a result of serialization) actually came from MongoDB, or was
 parsed from a JSON string. You can now get your original object back:
 
     scala> val company_* = grater[Company].asObject(dbo)
-    company_*: com.bumnetworks.salat.test.model.Company = Company(Evil Empire, Inc., ...
+    company_*: com.novus.salat.test.model.Company = Company(Evil Empire, Inc., ...
 
 This concludes our tour of Salat.

@@ -22,7 +22,7 @@ trait, namely `trait Employee`. To avoid performance degradation at
 run time, you must annotate `trait Employee` with the `@Salat`
 annotation, as shown below.
 
-    import com.bumnetworks.salat.annotations._
+    import com.novus.salat.annotations._
 
     @Salat
     trait Employee { val title: String }
