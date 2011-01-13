@@ -32,8 +32,8 @@ get the latest stable version of that as well.
 
 To use Salat, add these two Maven repositories to your SBT project:
 
-    val bumRels = "repo.bumnetworks rels" at "http://repo.bumnetworks.com/releases/"
-    val bumSnaps = "repo.bumnetworks snaps" at "http://repo.bumnetworks.com/snapshots/"
+    val novusRels = "repo.novus rels" at "http://repo.novus.com/releases/"
+    val novusSnaps = "repo.novus snaps" at "http://repo.novus.com/snapshots/"
 
 You'll need both if you ever decide to switch back and forth between
 Salat releases and `SNAPSHOT` versions. Please note that these
@@ -55,14 +55,14 @@ As with SBT, you must add the Maven repos to your `pom.xml` like so:
     <repositories>
         <!-- ...other repositories... -->
         <repository>
-            <id>bumRels</id>
-            <name>repo.bumnetworks rels</name>
-            <url>http://repo.bumnetworks.com/releases/</url>
+            <id>novusRels</id>
+            <name>repo.novus rels</name>
+            <url>http://repo.novus.com/releases/</url>
         </repository>
         <repository>
-            <id>bumSnaps</id>
-            <name>repo.bumnetworks snaps</name>
-            <url>http://repo.bumnetworks.com/snapshots/</url>
+            <id>novusSnaps</id>
+            <name>repo.novus snaps</name>
+            <url>http://repo.novus.com/snapshots/</url>
         </repository>
         <!-- ...other repositories... -->
     </repositories>
