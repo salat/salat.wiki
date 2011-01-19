@@ -41,9 +41,13 @@ repositories will only provide you with Salat artifacts and are in
 addition to any others (such as Scala-Tools) that you may already have
 in your project.
 
-Then, add the dependency:
+Then, add the release dependency:
 
     val salat = "com.novus" %% "salat" % "0.0.4" // latest version at time of this writing
+
+Then, or the snapshot dependency:
+
+    val salat = "com.novus" %% "salat" % "0.0.5-SNAPSHOT" // latest version at time of this writing
 
 After this, you must run `sbt update` (or `sbt +update` if you're
 cross-compiling) and you're ready to roll!
