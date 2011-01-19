@@ -45,7 +45,7 @@ Then, add the release dependency:
 
     val salat = "com.novus" %% "salat" % "0.0.4" // latest version at time of this writing
 
-Then, or the snapshot dependency:
+Or the snapshot dependency:
 
     val salat = "com.novus" %% "salat" % "0.0.5-SNAPSHOT" // latest version at time of this writing
 
