@@ -71,12 +71,20 @@ As with SBT, you must add the Maven repos to your `pom.xml` like so:
         <!-- ...other repositories... -->
     </repositories>
 
-Salat can then be added as a dependency:
+The latest release of Salat can then be added as a dependency:
 
     <dependency>
         <groupId>com.novus</groupId>
         <artifactId>salat_2.8.1</artifactId> <!-- or _2.8.0 -->
         <version>0.0.4</version>
+    </dependency>
+
+Or the latest snapshot of Salat:
+
+    <dependency>
+        <groupId>com.novus</groupId>
+        <artifactId>salat_2.8.1</artifactId> <!-- or _2.8.0 -->
+        <version>0.0.5-SNAPSHOT</version>
     </dependency>
 
 ### First steps
