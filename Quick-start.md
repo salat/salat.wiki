@@ -88,7 +88,7 @@ Or the latest snapshot of Salat:
     <dependency>
         <groupId>com.novus</groupId>
         <artifactId>salat_2.8.1</artifactId>
-        <version>0.0.5-SNAPSHOT</version>
+        <version>0.0.6-SNAPSHOT</version>
     </dependency>
 
 ### First steps
