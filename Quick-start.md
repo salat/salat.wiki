@@ -3,6 +3,10 @@
 All of these deps are figured out for you by SBT (or Maven if that's
 how you swing).
 
+### Where can I find help?
+
+Post to our discussion group at [[http://groups.google.com/group/scala-salat/]]
+
 #### Scala 2.8.x
 
 Salat is currently cross-compiled against Scala 2.8.0 and 2.8.1, and
