@@ -43,11 +43,11 @@ in your project.
 
 Then, add the release dependency:
 
-    val salat = "com.novus" %% "salat" % "0.0.4" // latest version at time of this writing
+    val salat = "com.novus" %% "salat" % "0.0.5" // latest version at time of this writing
 
 Or the snapshot dependency:
 
-    val salat = "com.novus" %% "salat" % "0.0.5-SNAPSHOT" // latest version at time of this writing
+    val salat = "com.novus" %% "salat" % "0.0.6-SNAPSHOT" // latest version at time of this writing
 
 After this, you must run `sbt update` (or `sbt +update` if you're
 cross-compiling) and you're ready to roll!
@@ -75,15 +75,15 @@ The latest release of Salat can then be added as a dependency:
 
     <dependency>
         <groupId>com.novus</groupId>
-        <artifactId>salat_2.8.1</artifactId> <!-- or _2.8.0 -->
-        <version>0.0.4</version>
+        <artifactId>salat_2.8.1</artifactId>
+        <version>0.0.5</version>
     </dependency>
 
 Or the latest snapshot of Salat:
 
     <dependency>
         <groupId>com.novus</groupId>
-        <artifactId>salat_2.8.1</artifactId> <!-- or _2.8.0 -->
+        <artifactId>salat_2.8.1</artifactId>
         <version>0.0.5-SNAPSHOT</version>
     </dependency>
 
