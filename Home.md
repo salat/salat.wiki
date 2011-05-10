@@ -14,8 +14,10 @@ sacrificing run time performance.
 
 ### Feature-specific pages
 
-- All about [[type hinting|TypeHints]]
-- How to use [[traits and abstract superclasses with Salat|Traits]].
+- Using [[Salat annotations|Annotations]] to customize serialization
+- How to use [[traits and abstract superclasses with Salat|Traits]]
 - How to use Salat's built-in [[DAO support|SalatDAO]]
-- Example of [[Scala enum support|Enums]].
+- All about [[type hinting|TypeHints]]
+- Example of [[Scala enum support|Enums]]
+- Do you need a [[custom Salat context|CustomContext]]
 

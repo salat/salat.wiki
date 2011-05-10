@@ -52,7 +52,6 @@ Defining a context that always uses type hints, but changes the type hint field 
 ```scala
   package com.novus.salat.test
 
-  import java.math.{MathContext, RoundingMode}
   import com.novus.salat._
   import com.mongodb.casbah.Imports._
 
