@@ -62,7 +62,7 @@ Then, in your code, import your own custom context **instead of** Salat's global
   import com.novus.salat.test.global_key_overrides._
 
   scala> val b = Beta(x = "Hello world")
-  b: com.novus.salat.test.model.Beta = Beta(Hello world)
+  b: com.novus.salat.test.model.Beta = Beta(4dac7fe775e101ed63792313,Hello world)
 
   scala> val dbo = grater[Beta].asDBObject(b)
   dbo: com.mongodb.casbah.Imports.DBObject = { "_typeHint" :  "com.novus.salat.test.model.Beta" ,
@@ -70,7 +70,7 @@ Then, in your code, import your own custom context **instead of** Salat's global
   "x" : "Hello world"}
 
   scala> val b_* = grater[Beta].asObject(dbo)
-  b_*: com.novus.salat.test.model.Beta = Beta(Hello world)
+  b_*: com.novus.salat.test.model.Beta = Beta(4dac7fe775e101ed63792313,Hello world)
 
   scala> b == b_*
   res0: Boolean = true
