@@ -18,7 +18,7 @@ sacrificing run time performance.
 - How to use [[traits and abstract superclasses with Salat|Traits]]
 - How to use Salat's built-in [[DAO support|SalatDAO]] (includes support for [[child collections|ChildCollection]])
 - All about [[type hinting|TypeHints]]
-- Example of [[Scala enum support|Enums]]
+- Salat support for [[Scala enums|Enums]]
 - Do you need a [[custom Salat context|CustomContext]]?
 
 #### Usage examples are in the specs

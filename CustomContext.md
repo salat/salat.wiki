@@ -10,7 +10,7 @@ for whatever reason.
 - ***Stop*** importing `com.novus.salat.global._`
 - Import your own custom context everywhere instead.
 
-***Please be careful: accidentally mixing implicit contexts can cause severe tire damage.***
+***Please be careful: accidentally mixing implicit contexts <strike>can</strike> probably will cause severe tire damage.***
 
 In the example below, use your custom context by replacing `import com.novus.salat.global._` with `import foo.custom_context._`
 everywhere you need to supply an implicit `ctx` val:
@@ -28,6 +28,50 @@ everywhere you need to supply an implicit `ctx` val:
         // some overrides or custom behavior
     }
   }
+```
+
+## Global type hint customization
+
+See [[type hinting|TypeHints]] for more information before you change anything.
+
+Defining a context that always uses type hints, but changes the type hint field name from `_typeHint` to `_t` :
+
+```scala
+  package com.novus.salat.test
+
+  import com.novus.salat._
+  import com.mongodb.casbah.Imports._
+
+  package object custom_type_hint {
+
+  val CustomTypeHint = "_t"
+
+  implicit val ctx = new Context {
+      val name = Some("TestContext-Always")
+      override val typeHintStrategy = TypeHintStrategy(when = TypeHintFrequency.Always, typeHint = CustomTypeHint)
+    }
+  }
+```
+
+Then, in your code, import your own custom context **instead of** Salat's global context:
+
+```scala
+  case class Alpha(x: String)
+
+  scala> import com.novus.salat.test.custom_type_hint._
+  import com.novus.salat.test.custom_type_hint._
+
+  scala> val a = Alpha(x = "Hello world")
+  a: com.novus.salat.test.model.Alpha = Alpha(Hello world)
+
+  scala> val dbo = grater[Alpha].asDBObject(a)
+  dbo: com.mongodb.casbah.Imports.DBObject = { "_t" :  "com.novus.salat.test.model.Alpha" , "x" : "Hello world"}
+
+  scala> val a_* = grater[Alpha].asObject(dbo)
+  a_*: com.novus.salat.test.model.Alpha = Alpha(Hello world)
+
+  scala> a == a_*
+  res0: Boolean = true
 ```
 
 ## Global key remapping
@@ -77,10 +121,55 @@ Then, in your code, import your own custom context **instead of** Salat's global
   res0: Boolean = true
 ```
 
-## Global type hint changes
-
-See [[type hinting|TypeHints]]
-
 ## Global enum handling
 
-    TODO
+Salat's default enum handling stategy in `Context` is **by value**.
+
+```scala
+  // sets up a default enum strategy of using toString to serialize/deserialize enums
+  val defaultEnumStrategy = EnumStrategy.BY_VALUE
+```
+
+Assuming you need to change it, create a custom context like this:
+
+```scala
+  package com.novus.salat.test
+
+  import com.novus.salat._
+  import com.novus.salat.annotations.raw._
+
+  package object handle_my_enums_diffrent {
+
+    implicit val ctx = new Context {
+      val name = Some("CustomEnumStrategy")
+      override val defaultEnumStrategy = EnumStrategy.BY_ID
+    }
+  }
+```
+
+## Global BigDecimal precision
+
+The default precision for BigDecimal in `Context` is
+
+    val mathCtx = new MathContext(17, RoundingMode.HALF_UP)
+
+Assuming you need to change it, create a custom context like this:
+
+```scala
+  package com.novus.salat.test
+
+  import com.novus.salat._
+  import java.math.{RoundingMode, MathContext}
+
+  package object moar_precision {
+
+    implicit val ctx = new Context {
+      val name = Some("MorePreciseContext")
+      override val mathCtx = new MathContext(17, RoundingMode.HALF_UP)
+    }
+  }
+```
+
+## Last words
+
+Careful with that axe, Eugene.
