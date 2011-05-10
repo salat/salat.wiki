@@ -24,6 +24,7 @@ Salat uses a type hint field named `_typeHint` to record class information when 
 The default is to always use type hints, but you can control the type hint name and behavior.
 
 Normally, the Salat global context will provide what you want:
+
     import com.novus.salat.global._
 
 But you can control this by using a custom context.
