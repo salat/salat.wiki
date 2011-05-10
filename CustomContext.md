@@ -12,7 +12,8 @@ for whatever reason.
 
 ***Please be careful: accidentally mixing implicit contexts can cause severe tire damage.***
 
-In the example below, use your custom context by replacing `import com.novus.salat.global._` with `import foo._` :
+In the example below, use your custom context by replacing `import com.novus.salat.global._` with `import foo.custom_context._`
+everywhere you need to supply an implicit `ctx` val:
 
 ```scala
   package foo
