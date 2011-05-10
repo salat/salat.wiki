@@ -4,11 +4,11 @@ SalatDAO is a simple extensible DAO pattern that you can use out of box or as th
 
 SalatDAO tries to use typing intelligently to eliminate a lot of boilerplate persistence logic from your code:
 
--
 - SalatDAO find methods return an `MongoCursor` that extends `Iterable` typed to your case class.  You can limit, skip, sort
 and then call `toList` on your results.
 - Insert, update, save and remove methods use `WriteConcern` to keep everything on the same thread and return a Mongo
 `CommandResult` so your code can evaluate whether things worked and decide how to handle it.
+- SalatDAO projections return on-the-spot typed results to further get rid of unnecessary repetitive result set deserialization
 
 ## Getting started
 
