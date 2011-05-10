@@ -21,3 +21,8 @@ sacrificing run time performance.
 - Example of [[Scala enum support|Enums]]
 - Do you need a [[custom Salat context|CustomContext]]
 
+#### Usage examples are in the specs
+
+We do try to keep the documentation up to date.  But you can *never* go wrong by looking at our specs in
+`salat/salat-core/src/test/scala/com/novus/salat/test/`.
+
