@@ -1,12 +1,15 @@
-Use of traits requires one easy extra step in defining your data
-model. The reasons are too long to explain here, but the gist of it is
-that hinting to Salat that a trait will be used in polymorphic
-collections that contain objects serializable by Salat will help avoid
-some serious performance hits at run time.
+# Traits and abstract superclasses
 
-Let's compare and contrast.
+With one easy extra step, Salat can handle fields and collections typed to a trait or an abstract superclass.
 
-### Without traits
+## Under the hood
+
+By hinting to Salat that this trait or abstract class will be used to type a field or collection containing polymorphic
+implementation, the grater can memoize that information.  Salat thus avoids a serious runtime performance hit.
+
+# Compare and contrast
+
+## Without traits
 
 Consider the following arrangement. No traits are used, so no special
 annotations are necessary. Salat simply does its job without asking
@@ -15,7 +18,7 @@ for any more help.
     case class Company(employees: List[Employee])
     case class Employee(name: String, title: String)
 
-### With traits
+## With traits
 
 In this example, `Company`'s `employees` field is parameterized to a
 trait, namely `trait Employee`. To avoid performance degradation at
