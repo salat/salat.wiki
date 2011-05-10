@@ -7,23 +7,27 @@ how you swing).
 
 Post to our discussion group at [[http://groups.google.com/group/scala-salat/]]
 
+#### Scala 2.7.x
+
+Salat *won't work* with Scala versions below 2.8.x because pickled Scala signatures were introduced with 2.8.0.
+
 #### Scala 2.8.x
 
-Salat is currently cross-compiled against Scala 2.8.0 and 2.8.1, and
-works equally well with both versions of the language. Note that Scala
-versions 2.7.7 and below are *not supported* by Salat at all due to
-the fact that pickled Scala signatures have only been around since
-2.8.0.
+Salat is currently compiled against Scala 2.8.1.
+
+#### Scala 2.9.x
+
+Due to issues with dependencies, Salat can't currently be cross-build for any 2.9.0 version after RC1.
+
+We are working to start cross-building 0.0.8-snapshot against 2.9.0.RC3 as soon as possible.
 
 #### scalap
 
 Since Salat depends on `ScalaSigParser` and its family of related
-classes, `scalap` is needed. Unfortunately, I have found that even
-though `scalap` is supposed to be tracking Scala versions (*someone
-correct me if I'm wrong*), Scala 2.8.0's `ScalaSigParser` doesn't
-really work the way Salat expects it to. Fortunately, the `scalap`
-artifact which ships with Scala 2.8.1 works just fine under Scala
-2.8.0.
+classes, `scalap` is needed.
+
+Scala 2.8.0's `ScalaSigParser` doesn't really work the way Salat expects it to.  Fortunately, the `scalap` artifact which
+ships with Scala 2.8.1 works just fine under Scala 2.8.0.
 
 #### Casbah
 
@@ -47,14 +51,13 @@ in your project.
 
 Then, add the release dependency:
 
-    val salat = "com.novus" %% "salat" % "0.0.5" // latest version at time of this writing
+    val salat = "com.novus" %% "salat-core" % "0.0.7" // latest version at time of this writing
 
 Or the snapshot dependency:
 
-    val salat = "com.novus" %% "salat" % "0.0.6-SNAPSHOT" // latest version at time of this writing
+    val salat = "com.novus" %% "salat-core" % "0.0.8-SNAPSHOT" // latest version at time of this writing
 
-After this, you must run `sbt update` (or `sbt +update` if you're
-cross-compiling) and you're ready to roll!
+Then run `sbt update`
 
 ### Getting started: Maven
 
@@ -79,25 +82,22 @@ The latest release of Salat can then be added as a dependency:
 
     <dependency>
         <groupId>com.novus</groupId>
-        <artifactId>salat_2.8.1</artifactId>
-        <version>0.0.5</version>
+        <artifactId>salat-core_2.8.1</artifactId>
+        <version>0.0.7</version>
     </dependency>
 
 Or the latest snapshot of Salat:
 
     <dependency>
         <groupId>com.novus</groupId>
-        <artifactId>salat_2.8.1</artifactId>
-        <version>0.0.6-SNAPSHOT</version>
+        <artifactId>salat-core_2.8.1</artifactId>
+        <version>0.0.8-SNAPSHOT</version>
     </dependency>
 
 ### First steps
 
 First we'll set up some sample classes; then, we'll work through some
-basic operations. Note that the classes used in this example are
-defined in `src/test/scala/salat/TestModel.scala`, and the sample code
-showcasing basic operations is taken from the bottom of
-`src/test/scala/salat/SalatSpec.scala`.
+basic operations.
 
 To run this example, you can create your own project, or clone Salat
 from GitHub like so:
@@ -112,6 +112,13 @@ somewhere on the classpath (either in a bare directory or in a `.jar`
 file) as actual `.class` files. This is because `ScalaSigParser` can
 only parse pickled Scala signatures from physical `.class` files, and
 classes defined in the Scala REPL do not produce such artifacts.
+
+The model classes in this example are shown in `salat/salat-core/src/test/scala/com /novus/salat/test/model/TestModel.scala`.
+
+#### Usage examples are in the specs
+
+We do try to keep the documentation up to date.  But you can *never* go wrong by looking at our specs in
+`salat/salat-core/src/test/scala/com/novus/salat/test/`.
 
 #### Define model classes
 
@@ -150,10 +157,10 @@ you with convenient implicit conversions that ease interaction with
     import com.mongodb.casbah.Imports._
 
 Lastly, for this particular example, if you're following along in the
-REPL from within a Salat source checkout, get the model classes from
-`src/test/scala/salat/TestModel.scala`:
+REPL from within a Salat source checkout, get the model classes from our test packages:
 
     import com.novus.salat.test.model._
+    import com.novus.salat.test._
 
 #### Serialize an object
 
