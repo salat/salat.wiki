@@ -9,6 +9,7 @@ and then call `toList` on your results.
 - Insert, update, save and remove methods use `WriteConcern` to keep everything on the same thread and return a Mongo
 `CommandResult` so your code can evaluate whether things worked and decide how to handle it.
 - SalatDAO projections return on-the-spot typed results to further get rid of unnecessary repetitive result set deserialization
+- Support for [[child collections|ChildCollection]]
 
 ## Getting started
 
