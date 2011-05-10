@@ -1,9 +1,33 @@
-# Using custom contexts
+# Do you need a custom Salat context?
 
-Usually, importing Salat's own global context will do the trick:
+Probably not!  Usually, importing Salat's own global context will do the trick:
     import com.novus.salat.global._
 
-But if you want to create and use your own custom context, it's quite easy.
+The purpose of a custom context is to globally override some default in Salat `Context` you just can't live with,
+for whatever reason.
+
+- First, define a custom context in a package object
+- ***Stop*** importing `com.novus.salat.global._`
+- Import your own custom context everywhere instead.
+
+***Please be careful: accidentally mixing implicit contexts can cause severe tire damage.***
+
+In the example below, use your custom context by replacing `import com.novus.salat.global._` with `import foo._` :
+
+```scala
+  package foo
+
+  import com.novus.salat._
+
+  package object custom_context {
+
+    implicit val ctx = new Context {
+        val name = Some("Custom Context")
+
+        // some overrides or custom behavior
+    }
+  }
+```
 
 ## Global key remapping
 

@@ -19,7 +19,7 @@ sacrificing run time performance.
 - How to use Salat's built-in [[DAO support|SalatDAO]]
 - All about [[type hinting|TypeHints]]
 - Example of [[Scala enum support|Enums]]
-- Do you need a [[custom Salat context|CustomContext]]
+- Do you need a [[custom Salat context|CustomContext]]?
 
 #### Usage examples are in the specs
 
