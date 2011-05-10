@@ -35,7 +35,7 @@ Let's say that you don't want to keep repeating yourself:
 
     @Key("_id") id: ObjectId = new ObjectId
 
-In that case, you can define a global key override in a custom context:
+In that case, you can define a global key override in a custom context - the example below will remap `id` to `_id` :
 
 ```scala
   package com.novus.salat.test
@@ -56,7 +56,7 @@ In that case, you can define a global key override in a custom context:
 Then, in your code, import your own custom context **instead of** Salat's global context:
 
 ```scala
-  case class Beta(@Key("_id") id: ObjectId = new ObjectId, x: String)
+  case class Beta(id: ObjectId = new ObjectId, x: String)
 
   scala> import com.novus.salat.test.global_key_overrides._
   import com.novus.salat.test.global_key_overrides._
