@@ -1,3 +1,7 @@
+### Read this first
+
+[Salat in four minutes... or less][lightning-talk]
+
 ### Prerequisites
 
 All of these deps are figured out for you by SBT (or Maven if that's
@@ -194,3 +198,5 @@ parsed from a JSON string. You can now get your original object back:
     company_*: com.novus.salat.test.model.Company = Company(Evil Empire, Inc., ...
 
 This concludes our tour of Salat.
+
+[lightning-talk]: http://repo.novus.com/salat-presentation
