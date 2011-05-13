@@ -58,7 +58,7 @@ Declare child collections inside an instance of SalatDAO typed to the parent cla
 ```scala
   // returns List[Int](1, 2, 3)
   val childIds = ParentDAO.children.idsForParentId(parent1.id).toList
-``
+```
 
 ## Counting by parent id
 
