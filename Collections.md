@@ -10,7 +10,7 @@ Salat 0.0.7 and below support the following collections:
 
 ## Salat 0.0.8-SNAPSHOT
 
-Salat 0.0.8-SHANPSHOT supports the following collection types:
+Salat 0.0.8-SNAPSHOT supports the following collection types:
 
 - Map
   - scala.collection.Map[String, _]
@@ -40,3 +40,29 @@ Salat 0.0.8-SHANPSHOT supports the following collection types:
 ### What about arrays?
 
 Not yet.  And maybe not any time soon.
+
+### What are some other possible candidates for Salat collection support?
+
+- scala.collection.immutable
+  - HashMap
+  - HashSet
+  - LinearSeq
+  - Queue
+  - RedBlack
+  - SortedMap
+  - SortedSet
+  - TreeMap
+- scala.collection.mutable
+  - HashMap
+  - HashSet
+  - History
+  - LinearSeq
+  - MultiMap
+  - PriorityQueue
+  - Queue
+  - RevertableHistory
+  - Stack
+  - UnrolledBuffer
+  - WeakHashMap
+  - WrappedArrau
+
