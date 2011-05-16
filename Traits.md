@@ -58,7 +58,45 @@ more information.
   i_*: com.novus.salat.test.model.Iota = Iota(Eta(eta))
 ```
 
-## With abstract superclasses
+# Top-level support
+
+Any time that you want to type a field to a trait, annotate it with `@Salat`
+
+You can also use `@Salat` on a top-level trait, and a field typed to this trait will be handled properly.
+
+```scala
+  package com.novus.salat.test.model
+
+  import com.novus.salat.annotations._
+
+  @Salat
+  trait SomethingTopLevel
+  case class Impl1(x: String) extends SomethingTopLevel
+  case class Impl2(y: Int) extends SomethingTopLevel
+
+  case class Thing(s: SomethingTopLevel)
+```
+
+When an instance of `Thing` is serialized, the `_typeHint` for `s` becomes the actual implementing class, not `SomethingTopLevel`.
+
+```scala
+
+  import com.novus.salat.test.model._
+  import com.novus.salat._
+  import com.novus.salat.global._
+
+  val impl1 = Thing(s = Impl1(x = "Hello"))
+  println(grater[Thing].asDBObject(impl1).toString)
+  // Map(_typeHint -> com.novus.salat.test.model.Thing,
+  // s -> { "_typeHint" : "com.novus.salat.test.model.Impl1" , "x" : "Hello"})
+
+  val impl2 = Thing(s = Impl2(y = 33))
+  println(grater[Thing].asDBObject(impl2).toString)
+  // Map(_typeHint -> com.novus.salat.test.model.Thing,
+  // s -> { "_typeHint" : "com.novus.salat.test.model.Impl2" , "y" : 33})
+```
+
+# With abstract superclasses
 
 Similarly, let's imagine that `Zeta` were an abstract superclass, not a trait - you need to annotate it with `@Salat`
 for exactly the same reasons:
@@ -73,7 +111,7 @@ for exactly the same reasons:
   case class Iota(z: Zeta)
 ```
 
-## Collection support
+# Collection support
 
 Salat also supports parameterizing collections with a trait or abstract superclass.  Again, this *requires* using type hints.
 
@@ -92,3 +130,4 @@ Salat also supports parameterizing collections with a trait or abstract supercla
 
   case class VertebrateList(vList : List[Vertebrate])
 ```
+
