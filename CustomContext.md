@@ -7,6 +7,7 @@ Probably not!  Usually, importing Salat's own global context will do the trick:
 The purpose of a custom context is to globally override some default in Salat `Context` to suit your own use case:
 
 - register global key overrides
+- register per-class key overrides
 - customise type hints
 - add addition classloaders or replace the default classloader
 - customise enum serialization
@@ -127,6 +128,72 @@ Then, in your code, import your own custom context **instead of** Salat's global
 
   scala> b == b_*
   res0: Boolean = true
+```
+
+# Per-class key remapping
+
+If you don't want to globally remap all instances of a field name, you can limit the key remapping per-class.
+
+For example, given these model classes:
+
+```scala
+  import com.novus.salat.test.model
+
+  case class Rhoda(consumed: Option[String] = None)
+  case class Rhoda3(consumed: Option[String] = None)
+```
+
+This custom context will remap `consumed` for `Rhoda` but not for `Rhoda3`:
+
+```scala
+  package com.novus.salat.test
+
+  import com.novus.salat._
+  import com.novus.salat.test.model.Rhoda
+
+  package object per_class_key_remapping {
+    implicit val ctx = new Context {
+      val name = Some("TestContext-PerClassKeyRemapping")
+    }
+    ctx.registerPerClassKeyOverride(classOf[Rhoda], remapThis = "consumed", toThisInstead = "fire")
+  }
+```
+
+When serializing and deserializing instances of `Rhoda`, `consumed` will be remapped to `fire`.  However, when
+serializing and deserializing instances of `Rhoda3`, `consumed` will *not* be remapped because the `Context` limits
+the key remapping by class.
+
+```scala
+  scala> import com.novus.salat._
+  import com.novus.salat._
+
+  scala> import com.novus.salat.test.model._
+  import com.novus.salat.test.model._
+
+  scala> import com.novus.salat.test.per_class_key_remapping._
+  import com.novus.salat.test.per_class_key_remapping._
+
+  scala> import com.mongodb.casbah.Imports._
+  import com.mongodb.casbah.Imports._
+
+  scala> val rhoda = Rhoda(consumed = Some("indeed"))
+  rhoda: com.novus.salat.test.model.Rhoda = Rhoda(Some(indeed))
+
+  scala> val dbo: MongoDBObject = grater[Rhoda].asDBObject(rhoda)
+  44 [run-main] INFO com.novus.salat.test.per_class_key_remapping.package$$anon$6 - perClassKeyOverrides: context=Some(TestContext-PerClassKeyRemapping) will remap key='consumed' to 'fire' for all instance of clazz='com.novus.salat.test.model.Rhoda'
+  dbo: com.mongodb.casbah.Imports.MongoDBObject = Map((_typeHint,com.novus.salat.test.model.Rhoda), (fire,indeed))
+
+  scala> grater[Rhoda].asObject(dbo)
+  res1: com.novus.salat.test.model.Rhoda = Rhoda(Some(indeed))
+
+  scala> val rhoda3 = Rhoda3(consumed = Some("indeed"))
+  rhoda3: com.novus.salat.test.model.Rhoda3 = Rhoda3(Some(indeed))
+
+  scala> val dbo2: MongoDBObject = grater[Rhoda3].asDBObject(rhoda3)
+  dbo2: com.mongodb.casbah.Imports.MongoDBObject = Map((_typeHint,com.novus.salat.test.model.Rhoda3), (consumed,indeed))
+
+  scala> grater[Rhoda3].asObject(dbo2)
+  res2: com.novus.salat.test.model.Rhoda3 = Rhoda3(Some(indeed))
 ```
 
 # Classloader handling
