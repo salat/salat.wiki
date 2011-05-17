@@ -1,12 +1,20 @@
 # Do you need a custom Salat context?
 
 Probably not!  Usually, importing Salat's own global context will do the trick:
+
     import com.novus.salat.global._
 
-The purpose of a custom context is to globally override some default in Salat `Context` you just can't live with,
-for whatever reason.
+The purpose of a custom context is to globally override some default in Salat `Context` to suit your own use case:
 
-- First, define a custom context in a package object
+- register global key overrides
+- customise type hints
+- add addition classloaders or replace the default classloader
+- customise enum serialization
+- customise `BigDecimal` precision with your own `java.math.MathContext`
+
+## How to use your own custom context
+
+- First, define a custom context as `implicit val ctx = new Context { /* custom behaviour */ }` in a package object
 - ***Stop*** importing `com.novus.salat.global._`
 - Import your own custom context everywhere instead.
 
@@ -30,7 +38,7 @@ everywhere you need to supply an implicit `ctx` val:
   }
 ```
 
-## Global type hint customization
+# Global type hint customization
 
 See [[type hinting|TypeHints]] for more information before you change anything.
 
@@ -74,7 +82,7 @@ Then, in your code, import your own custom context **instead of** Salat's global
   res0: Boolean = true
 ```
 
-## Global key remapping
+# Global key remapping
 
 Let's say that you don't want to keep repeating yourself:
 
@@ -121,7 +129,7 @@ Then, in your code, import your own custom context **instead of** Salat's global
   res0: Boolean = true
 ```
 
-## Classloader handling
+# Classloader handling
 
 You can register multiple classloaders in addition to the default classloader:
 
@@ -155,7 +163,7 @@ Or replace the default classloader by overriding the `classLoaders` param in you
   }
 ```
 
-## Global enum handling
+# Global enum handling
 
 Salat's default enum handling stategy in `Context` is **by value**.
 
@@ -181,7 +189,7 @@ Assuming you need to change it, create a custom context like this:
   }
 ```
 
-## Global BigDecimal precision
+# Global BigDecimal precision
 
 The default precision for BigDecimal in `Context` is
 
@@ -204,6 +212,7 @@ Assuming you need to change it, create a custom context like this:
   }
 ```
 
-## Last words
+# Last words
 
-Careful with that axe, Eugene.
+Careful with that axe, Eugene.  You need to make sure you are using your custom context instead of the `global` context
+*everywhere*.
