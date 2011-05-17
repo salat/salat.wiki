@@ -75,9 +75,7 @@ for exactly the same reasons:
 
 # Top-level support
 
-Any time that you want to type a field to a trait, annotate it with `@Salat`
-
-You can also use `@Salat` on a top-level trait, and a field typed to this trait will be handled properly.
+Any time that you want to type a field to a trait, annotate it with `@Salat`.
 
 ```scala
   package com.novus.salat.test.model
