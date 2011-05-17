@@ -58,6 +58,21 @@ more information.
   i_*: com.novus.salat.test.model.Iota = Iota(Eta(eta))
 ```
 
+# With abstract superclasses
+
+Similarly, let's imagine that `Zeta` were an abstract superclass, not a trait - you need to annotate it with `@Salat`
+for exactly the same reasons:
+
+```scala
+  import com.novus.salat.annotations._
+
+  @Salat
+  abstract class Zeta(val x: String)
+
+  case class Eta(override val x: String) extends Zeta(x)
+  case class Iota(z: Zeta)
+```
+
 # Top-level support
 
 Any time that you want to type a field to a trait, annotate it with `@Salat`
@@ -94,21 +109,6 @@ When an instance of `Thing` is serialized, the `_typeHint` for `s` becomes the a
   println(grater[Thing].asDBObject(impl2).toString)
   // Map(_typeHint -> com.novus.salat.test.model.Thing,
   // s -> { "_typeHint" : "com.novus.salat.test.model.Impl2" , "y" : 33})
-```
-
-# With abstract superclasses
-
-Similarly, let's imagine that `Zeta` were an abstract superclass, not a trait - you need to annotate it with `@Salat`
-for exactly the same reasons:
-
-```scala
-  import com.novus.salat.annotations._
-
-  @Salat
-  abstract class Zeta(val x: String)
-
-  case class Eta(override val x: String) extends Zeta(x)
-  case class Iota(z: Zeta)
 ```
 
 # Collection support
