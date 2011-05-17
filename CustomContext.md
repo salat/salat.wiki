@@ -121,6 +121,40 @@ Then, in your code, import your own custom context **instead of** Salat's global
   res0: Boolean = true
 ```
 
+## Classloader handling
+
+You can register multiple classloaders in addition to the default classloader:
+
+```scala
+  package foo
+
+  import com.novus.salat._
+
+  package object custom_classloader  {
+
+    implicit val ctx = new Context {
+        val name = Some("Custom_Classloader")
+    }
+    ctx.registerClassLoader(MyCustomClassloader)
+  }
+```
+
+Or replace the default classloader by overriding the `classLoaders` param in your own class:
+
+```scala
+  package foo
+
+  import com.novus.salat._
+
+  package object custom_classloader  {
+
+    implicit val ctx = new Context {
+        val name = Some("Custom_Classloader")
+        classLoaders = Seq(MyCustomClassloader)
+    }
+  }
+```
+
 ## Global enum handling
 
 Salat's default enum handling stategy in `Context` is **by value**.
