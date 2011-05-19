@@ -9,6 +9,7 @@ implementation, the grater can memoize that information.  Salat thus avoids a se
 
 # Compare and contrast
 
+
 ## Without traits
 
 Consider the following arrangement. No traits are used, so no special
