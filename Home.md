@@ -11,6 +11,8 @@ sacrificing run time performance.
   to write this code.
 - Read about [[components|Components]] that make up the library and
   their respective roles.
+- What [[types|SupportedTypes]] does Salat support?
+    - All about [[collection support|Collections]]
 
 ### Feature-specific pages
 
@@ -20,7 +22,6 @@ sacrificing run time performance.
 - All about [[type hinting|TypeHints]]
 - Salat support for [[Scala enums|Enums]]
 - Do you need a [[custom Salat context|CustomContext]]?
-- All about [[collection support|Collections]]
 
 #### Usage examples are in the specs
 
