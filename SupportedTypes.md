@@ -1,5 +1,26 @@
 # Supported types
 
+## Salat support for case classes and enums
+
+Salat provides built-in support for serializing and deserializing:
+
+- case classes
+- embedded case classes
+- embedded case classes typed to a trait or abstract superclass annotated with ``@Salat`` - see [[traits and abstract superclasses with Salat|Traits]] for details.
+- [[Scala enums|Enums]]
+- Options
+- collections
+
+### Options
+
+Any supported type is also supported as an ``Option``.
+
+### Collections
+
+See [[collection support|Collections]] for a complete list of supported collection types.
+
+Maps are represented as ``DBObject``; all other collections turn into ``DBList``.
+
 ## BSON support
 
 Salat delegates serialization for most common types to Casbah's BSON support:
@@ -23,31 +44,16 @@ Make sure that Casbah's BSON encoding hooks are in scope:
 
     com.mongodb.casbah.commons.conversions.scala.RegisterJodaTimeConversionHelpers()
 
-## Salat support
+### Salat extensions to BSON support
 
 Salat provides support for converting the following types to something BSON serializes natively:
 
-- Char is serialized as String
-- Float is serialized as Double
-- BigDecimal is serialized as Double
+- ``Char`` is serialized as ``String``
+- ``Float`` is serialized as ``Double``
+- ``BigDecimal`` is serialized as ``Double``
     - precision and rounding mode are preserved - see the section on BigDecimal handling in [[custom Salat contexts|CustomContext]] for details.
-- BigInt is serialized as Long
+- ``BigInt`` is serialized as ``Long``
 
-## Context handling
-
-- [[Scala enums|Enums]]
-- embedded case classes
-- embedded case classes typed to a trait or abstract superclass annotated with ``@Salat`` - see [[traits and abstract superclasses with Salat|Traits]] for details.
-
-## Options
-
-Any supported type is also supported as an ``Option``.
-
-## Collections
-
-Salat supports any supported collection type parameterized to any supported type.
-
-See [[collection support|Collections]] for a complete list of supported collection types.
 
 # Support your own types
 
@@ -60,6 +66,8 @@ Refer to ``com.mongodb.casbah.commons.conversions.scala.JodaDateTimeHelpers`` to
 - Nested inner classes (as used in Cake pattern)
 - A class typed at the top-level to a trait or an abstract superclass
 - ``com.mongodb.DBRef``
+- Any type of Map whose key is not a String
+    - any type of map whose key is a String containing ``.`` or ``$``
 
 # Troubleshooting serialization problems
 
