@@ -17,13 +17,11 @@ Salat *won't work* with Scala versions below 2.8.x because pickled Scala signatu
 
 #### Scala 2.8.x
 
-Salat is currently compiled against Scala 2.8.1.
+Salat 0.0.7 and 0.0.8-SNAPSHOT are available for Scala 2.8.1.
 
 #### Scala 2.9.x
 
-Due to issues with dependencies, Salat can't currently be cross-build for any 2.9.0 version after RC1.
-
-We are working to start cross-building 0.0.8-snapshot against 2.9.0.RC3 as soon as possible.
+Salat 0.0.8-SNAPSHOT is available for Scala 2.9.0-1.
 
 #### scalap
 
