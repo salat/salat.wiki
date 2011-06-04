@@ -23,6 +23,10 @@ sacrificing run time performance.
 - Salat support for [[Scala enums|Enums]]
 - Do you need a [[custom Salat context|CustomContext]]?
 
+### Framework support
+
+- Using Salat with [[Play framework|SalatWithPlay]]
+
 #### Usage examples are in the specs
 
 We do try to keep the documentation up to date.  But you can *never* go wrong by looking at our specs in
