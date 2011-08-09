@@ -23,6 +23,7 @@ and then call `toList` on your results.
   import com.novus.salat.annotations._
   import com.novus.salat.dao._
   import com.mongodb.casbah.Imports._
+  import com.mongodb.casbah.MongoConnection
 
   case class Alpha(@Key("_id") id: Int, x: String)
 
