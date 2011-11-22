@@ -81,11 +81,10 @@ Updating takes the normal Mongo parameters of a `DBObject` query, a `DBObject` o
 parameters for upsert and multi.
 
 ```scala
-  // if everything went ok, cr.ok() should be true
-  val cr = AlphaDAO.update(MongoDBObject("_id" -> 3), MongoDBObject("x" -> "***alpha3***"), false, false)
+    val cr = AlphaDAO.update(MongoDBObject("_id" -> 3), MongoDBObject("x" -> "***alpha3***"), false, false)
 
  // you could also supply the update in the form of a case class
-  val cr2 = AlphaDAO.update(MongoDBObject("_id" -> 3), alpha3.copy(x = "***alpha3***"), false, false)
+  val cr2 = AlphaDAO.update(MongoDBObject("_id" -> 3), alpha3.copy(x = "***alpha3***"), false, false, new WriteConcern)
 ```
 
 ## Saving
