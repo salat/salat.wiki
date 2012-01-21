@@ -8,8 +8,21 @@ Salat offers the following annotations to customize serialization behavior:
 - `@Ignore` to ignore a field in the case class constructor
 - `@EnumAs` to customize the behavior of a particular enum
 
+# Importing annotations
+
 To use these annotations, import the types:
-  import com.novus.salat.annotations._
+
+    import com.novus.salat.annotations._
+
+**The import statement is important!**  This package object import aliases each annotation to a type targeted with `@getter`.  
+
+If you import like this instead,
+
+    import com.novus.salat.annotations.raw.Persist
+
+you will need to manually target to the getter like this:
+
+    @(Persist @getter) val someVal = ...
 
 # `@Salat`
 
