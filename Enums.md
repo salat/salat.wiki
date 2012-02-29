@@ -3,7 +3,7 @@
 Salat supports Scala enums as field values, including nested within
 `Option`-s, `Seq`-s, and `Map`-s.
 
-Default handling is **by value**.  Available options are **by value** or **by default**.
+Default handling is **by value**.  Available options are **by value** or **by id**.
 
 - See `@EnumAs` in [[Salat annotations|Annotations]] to override default handling on an enum-by-enum basis
 - See [[custom Salat context|CustomContext]] to globally override Salat's default enum handling strategy
