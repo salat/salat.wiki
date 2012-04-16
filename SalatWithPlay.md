@@ -13,7 +13,7 @@ Thanks to Leon Radley for this cool SBT plugin!
 I can't thank members of the Play community enough for their help in making Salat work with Play framework.
 
 - courtesy of Bjarte Karlsen, [bjartek/computer-database-mongo/](https://github.com/bjartek/computer-database-mongo/)
-- courtesy of Alexandre Bedritski, [Play-2.0-Scala-MongoDb-Salat-exemple](https://github.com/Mironor/Play-2.0-Scala-MongoDb-Salat-exemple)
+- courtesy of Alexandre Bedritski, [Mironor/Play-2.0-Scala-MongoDb-Salat-exemple](https://github.com/Mironor/Play-2.0-Scala-MongoDb-Salat-exemple)
 
 And thanks again to Aaron White for his help with Play 1.2.  (That page is now outdated, but is available in the wiki history
 if you are interested.)
