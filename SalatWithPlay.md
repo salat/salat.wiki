@@ -185,3 +185,85 @@ scala> MyModel.remove(m)
 scala> MyModel.findOneByID(_id)
 res20: Option[com.novus.salat.test.dao.MyModel] = None
 ```
+
+## Querying
+
+### Count
+
+```scala
+scala> MyModel.count(MongoDBObject("x" -> "Test"))
+res3: Long = 1
+```
+
+### Find
+
+`SalatMongoCursor[ObjectType]` is a MongoDB cursor typed to `ObjectType`.  You can convert it to an iterator, a list or
+any other type of collection.
+
+The only difference between `SalatMongoCursor` and `MongoCursor` is that `SalatMongoCursor`
+takes care of deserialization boilerplate so you don't have to.
+
+```scala
+scala> MyModel.find(MongoDBObject("x" -> "Test"))
+res5: com.novus.salat.dao.SalatMongoCursor[com.novus.salat.test.dao.MyModel] = non-empty iterator
+
+scala> MyModel.find(MongoDBObject("x" -> "Test")).toList
+res6: List[com.novus.salat.test.dao.MyModel] = List(MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00))
+```
+
+### Find One
+
+```scala
+scala> MyModel.findOne(MongoDBObject("x" -> "Test"))
+res10: Option[com.novus.salat.test.dao.MyModel] = Some(MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00))
+```
+
+### Find One by ID
+
+```scala
+scala> MyModel.findOneByID(_id)
+res4: Option[com.novus.salat.test.dao.MyModel] = Some(MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00))
+```
+
+### Find IDs
+
+```scala
+scala> MyModel.ids(MongoDBObject("x" -> "Test"))
+res11: List[com.mongodb.casbah.Imports.ObjectId] = List(4f8ce7f94cea76aefbcd1b6e)
+```
+
+### Projection
+
+- `primitiveProjection[P]` brings back `Option[P]` where `P` is a type whose deserialization is handled by the mongo-java-driver
+or Casbah.  Examples include `Int`, `Double`, `String`, and `DateTime`.
+- `projection[P]` brings back `Option[P]` where `P` is a case class, trait or abstract superclass whose serialization is
+handled by Salat.
+
+```scala
+scala> MyModel.primitiveProjection[Int](MongoDBObject("x" -> "Test"), "y")
+res12: Option[Int] = Some(99)
+```
+
+### Projection list
+
+- `primitiveProjections[P]` brings back `List[P]` where `P` is a type whose deserialization is handled by the mongo-java-driver
+or Casbah.  Examples include `Int`, `Double`, `String`, and `DateTime`.
+- `projections[P]` brings back `List[P]` where `P` is a case class, trait or abstract superclass whose serialization is
+handled by Salat.
+
+```scala
+scala> MyModel.primitiveProjections[Int](MongoDBObject("x" -> "Test"), "y")
+res13: List[Int] = List(99)
+```
+
+### Find all
+
+`findAll()` returns `Iterator[ObjectType]` by default.
+
+```scala
+scala> MyModel.findAll()
+res14: Iterator[com.novus.salat.test.dao.MyModel] = non-empty iterator
+
+scala> MyModel.findAll().toList  // probably a bad idea!
+res15: List[com.novus.salat.test.dao.MyModel] = List(MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00))
+```
