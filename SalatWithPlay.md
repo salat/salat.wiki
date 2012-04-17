@@ -92,9 +92,9 @@ val m = MyModel(id = _id, x = x, y = y, z = z, d = d)
 val dbo = MyModel.toDBObject(m)
 val backToModelObject = MyModel.toObject(dbo)
 // JSON representations
-val prettuJSON = MyModel.toPrettyJson(m)
+val prettyJSON = MyModel.toPrettyJson(m)
 val compactJSON = MyModel.toCompactJson(m)
-val jobject = MyModel.toJson(m)  // now you can work with a JObject using lift-json
+val jObject = MyModel.toJson(m)  // now you can work with a JObject using lift-json
 // CRUD
 val id_* = MyModel.insert(m)  // equal to Some(_id)
 MyModel.save(m.copy(z = 0d :: z))
