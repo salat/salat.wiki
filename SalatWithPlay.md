@@ -2,13 +2,13 @@
 
 _Disclaimer:_ I don't know anything about the Play framework!  But I can try to help you if Salat doesn't work with Play.
 
-## SBT Plugin
+# SBT Plugin
 
 Thanks to Leon Radley for this cool SBT plugin!
 
 [leon/play-salat](https://github.com/leon/play-salat)
 
-## Sample Projects
+# Sample Projects
 
 I can't thank members of the Play community enough for their help in making Salat work with Play framework.
 
@@ -18,7 +18,7 @@ I can't thank members of the Play community enough for their help in making Sala
 And thanks again to Aaron White for his help with Play 1.2.  (That page is now outdated, but is available in the wiki history
 if you are interested.)
 
-## A simple model companion
+# A simple model companion
 
 Salat provides a `ModelCompanion` trait to provide easy access to serialization and DAO methods from your model companion
 object.
@@ -38,7 +38,7 @@ object.
   - count using query criteria or just specifying fields that must be present or absent in your documents
   - `findAll()` returns an `Iterator` typed to your model object
 
-### What do you need to do?
+## What do you need to do?
 
 Create a companion object to your model object, and extend `ModelCompanion[ObjectType, ID]`.
 
@@ -50,7 +50,7 @@ to extend `SalatDAO[ObjectType, ID]` to create `MyCustomDAO[ObjectType, ID]`.
 
 It is your choice to supply the `dao` instance as a `def`, a `val`, or a `lazy val` in your model companion.
 
-## Model companion example
+# Model companion example
 
 In the example below, we are using a `Context` provided by Salat.  If you want to use your own custom context, replace
 `import com.novus.salat.global._` with an import for your own context.
@@ -76,7 +76,7 @@ case class MyModel(@Key("_id") id: ObjectId,
                    d: DateTime)
 ```
 
-### Usage Examples
+# Usage Examples
 
 See `ModelCompanionSpec`.
 
@@ -88,18 +88,100 @@ val y = 99
 val z = 1d :: 2d :: 3d :: Nil
 val m = MyModel(id = _id, x = x, y = y, z = z, d = d)
 
-// converted to and from DBObject
-val dbo = MyModel.toDBObject(m)
-val backToModelObject = MyModel.toObject(dbo)
-// JSON representations
-val prettyJSON = MyModel.toPrettyJson(m)
-val compactJSON = MyModel.toCompactJson(m)
-val jObject = MyModel.toJson(m)  // now you can work with a JObject using lift-json
-// CRUD
-val id_* = MyModel.insert(m)  // equal to Some(_id)
-MyModel.save(m.copy(z = 0d :: z))
-MyModel.update(q = MongoDBObject("_id" -> _id),
-    o = MongoDBObject("$set" -> MongoDBObject("x" -> "Test2")),
-    upsert = false, multi = false, wc = MyModel.dao.collection.writeConcern)
-MyModel.remove(m)
+scala> val m = MyModel(id = _id, x = x, y = y, z = z, d = d)
+m: com.novus.salat.test.dao.MyModel = MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00)
+```
+
+## Conversion convenience methods
+
+### From object to `DBObject`
+
+```scala
+scala> val dbo = MyModel.toDBObject(m)
+dbo: com.mongodb.casbah.Imports.DBObject = { "_typeHint" : "com.novus.salat.test.dao.MyModel" , "_id" : { "$oid" : "4f8ce7f94cea76aefbcd1b6e"} , "x" : "Test" , "y" : 99 , "z" : [ 1.0 , 2.0 , 3.0] , "d" : { "$date" : "2012-04-17T03:48:09Z"}}
+```
+
+### From `DBObject` to object
+
+```scala
+scala> MyModel.toObject(dbo)
+res2: com.novus.salat.test.dao.MyModel = MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00)
+```
+
+### From object to pretty JSON
+
+```scala
+scala> MyModel.toPrettyJson(m)
+res3: String =
+{
+  "_typeHint":"com.novus.salat.test.dao.MyModel",
+  "_id":{
+    "$oid":"4f8ce7f94cea76aefbcd1b6e"
+  },
+  "x":"Test",
+  "y":99,
+  "z":[1.0,2.0,3.0],
+  "d":"2012-04-17T03:48:09Z"
+}
+```
+
+### From object to compact JSON
+
+```scala
+scala> MyModel.toCompactJson(m)
+res4: String = {"_typeHint":"com.novus.salat.test.dao.MyModel","_id":{"$oid":"4f8ce7f94cea76aefbcd1b6e"},"x":"Test","y":99,"z":[1.0,2.0,3.0],"d":"2012-04-17T03:48:09Z"}
+```
+
+### From object to lift-json `JObject`
+
+```scala
+scala> MyModel.toJson(m)
+res5: net.liftweb.json.JsonAST.JObject = JObject(List(JField(_typeHint,JString(com.novus.salat.test.dao.MyModel)), JField(_id,JObject(List(JField($oid,JString(4f8ce7f94cea76aefbcd1b6e))))), JField(x,JString(Test)), JField(y,JInt(99)), JField(z,JArray(List(JDouble(1.0), JDouble(2.0), JDouble(3.0)))), JField(d,JString(2012-04-17T03:48:09Z))))
+```
+
+## CRUD shorthand
+
+### Insert
+
+```scala
+scala> val someId = MyModel.insert(m)
+someId: Option[com.mongodb.casbah.Imports.ObjectId] = Some(4f8ce7f94cea76aefbcd1b6e)
+
+scala> someId == Some(_id)
+res6: Boolean = true
+```
+
+### Save
+
+```scala
+scala> MyModel.save(m.copy(z = 0d :: z))
+
+scala> MyModel.findOneByID(_id)
+res8: Option[com.novus.salat.test.dao.MyModel] = Some(MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(0.0, 1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00))
+```
+
+### Update
+
+```scala
+scala> MyModel.update(q = MongoDBObject("_id" -> _id),
+     |     o = MongoDBObject("$set" -> MongoDBObject("x" -> "Test2")),
+     |     upsert = false, multi = false, wc = MyModel.dao.collection.writeConcern)
+
+scala> MyModel.findOneByID(_id)
+res10: Option[com.novus.salat.test.dao.MyModel] = Some(MyModel(4f8ce7f94cea76aefbcd1b6e,Test2,99,List(0.0, 1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00))
+```
+
+### Remove
+
+```scala
+scala> MyModel.insert(m)
+res17: Option[com.mongodb.casbah.Imports.ObjectId] = Some(4f8ce7f94cea76aefbcd1b6e)
+
+scala> MyModel.findOneByID(_id)
+res18: Option[com.novus.salat.test.dao.MyModel] = Some(MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00))
+
+scala> MyModel.remove(m)
+
+scala> MyModel.findOneByID(_id)
+res20: Option[com.novus.salat.test.dao.MyModel] = None
 ```
