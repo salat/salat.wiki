@@ -89,7 +89,7 @@ val z = 1d :: 2d :: 3d :: Nil
 val m = MyModel(id = _id, x = x, y = y, z = z, d = d)
 
 scala> val m = MyModel(id = _id, x = x, y = y, z = z, d = d)
-m: com.novus.salat.test.dao.MyModel = MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00)
+m: model.MyModel = MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00)
 ```
 
 ## Conversion convenience methods
@@ -98,14 +98,14 @@ m: com.novus.salat.test.dao.MyModel = MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,L
 
 ```scala
 scala> val dbo = MyModel.toDBObject(m)
-dbo: com.mongodb.casbah.Imports.DBObject = { "_typeHint" : "com.novus.salat.test.dao.MyModel" , "_id" : { "$oid" : "4f8ce7f94cea76aefbcd1b6e"} , "x" : "Test" , "y" : 99 , "z" : [ 1.0 , 2.0 , 3.0] , "d" : { "$date" : "2012-04-17T03:48:09Z"}}
+dbo: com.mongodb.casbah.Imports.DBObject = { "_typeHint" : "model.MyModel" , "_id" : { "$oid" : "4f8ce7f94cea76aefbcd1b6e"} , "x" : "Test" , "y" : 99 , "z" : [ 1.0 , 2.0 , 3.0] , "d" : { "$date" : "2012-04-17T03:48:09Z"}}
 ```
 
 ### From `DBObject` to object
 
 ```scala
 scala> MyModel.toObject(dbo)
-res2: com.novus.salat.test.dao.MyModel = MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00)
+res2: model.MyModel = MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00)
 ```
 
 ### From object to pretty JSON
@@ -114,7 +114,7 @@ res2: com.novus.salat.test.dao.MyModel = MyModel(4f8ce7f94cea76aefbcd1b6e,Test,9
 scala> MyModel.toPrettyJson(m)
 res3: String =
 {
-  "_typeHint":"com.novus.salat.test.dao.MyModel",
+  "_typeHint":"model.MyModel",
   "_id":{
     "$oid":"4f8ce7f94cea76aefbcd1b6e"
   },
@@ -129,14 +129,14 @@ res3: String =
 
 ```scala
 scala> MyModel.toCompactJson(m)
-res4: String = {"_typeHint":"com.novus.salat.test.dao.MyModel","_id":{"$oid":"4f8ce7f94cea76aefbcd1b6e"},"x":"Test","y":99,"z":[1.0,2.0,3.0],"d":"2012-04-17T03:48:09Z"}
+res4: String = {"_typeHint":"model.MyModel","_id":{"$oid":"4f8ce7f94cea76aefbcd1b6e"},"x":"Test","y":99,"z":[1.0,2.0,3.0],"d":"2012-04-17T03:48:09Z"}
 ```
 
 ### From object to lift-json `JObject`
 
 ```scala
 scala> MyModel.toJson(m)
-res5: net.liftweb.json.JsonAST.JObject = JObject(List(JField(_typeHint,JString(com.novus.salat.test.dao.MyModel)), JField(_id,JObject(List(JField($oid,JString(4f8ce7f94cea76aefbcd1b6e))))), JField(x,JString(Test)), JField(y,JInt(99)), JField(z,JArray(List(JDouble(1.0), JDouble(2.0), JDouble(3.0)))), JField(d,JString(2012-04-17T03:48:09Z))))
+res5: net.liftweb.json.JsonAST.JObject = JObject(List(JField(_typeHint,JString(model.MyModel)), JField(_id,JObject(List(JField($oid,JString(4f8ce7f94cea76aefbcd1b6e))))), JField(x,JString(Test)), JField(y,JInt(99)), JField(z,JArray(List(JDouble(1.0), JDouble(2.0), JDouble(3.0)))), JField(d,JString(2012-04-17T03:48:09Z))))
 ```
 
 ## CRUD shorthand
@@ -157,7 +157,7 @@ res6: Boolean = true
 scala> MyModel.save(m.copy(z = 0d :: z))
 
 scala> MyModel.findOneByID(_id)
-res8: Option[com.novus.salat.test.dao.MyModel] = Some(MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(0.0, 1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00))
+res8: Option[model.MyModel] = Some(MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(0.0, 1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00))
 ```
 
 ### Update
@@ -168,7 +168,7 @@ scala> MyModel.update(q = MongoDBObject("_id" -> _id),
      |     upsert = false, multi = false, wc = MyModel.dao.collection.writeConcern)
 
 scala> MyModel.findOneByID(_id)
-res10: Option[com.novus.salat.test.dao.MyModel] = Some(MyModel(4f8ce7f94cea76aefbcd1b6e,Test2,99,List(0.0, 1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00))
+res10: Option[model.MyModel] = Some(MyModel(4f8ce7f94cea76aefbcd1b6e,Test2,99,List(0.0, 1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00))
 ```
 
 ### Remove
@@ -178,12 +178,12 @@ scala> MyModel.insert(m)
 res17: Option[com.mongodb.casbah.Imports.ObjectId] = Some(4f8ce7f94cea76aefbcd1b6e)
 
 scala> MyModel.findOneByID(_id)
-res18: Option[com.novus.salat.test.dao.MyModel] = Some(MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00))
+res18: Option[model.MyModel] = Some(MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00))
 
 scala> MyModel.remove(m)
 
 scala> MyModel.findOneByID(_id)
-res20: Option[com.novus.salat.test.dao.MyModel] = None
+res20: Option[model.MyModel] = None
 ```
 
 ## Querying
@@ -205,24 +205,24 @@ takes care of deserialization boilerplate so you don't have to.
 
 ```scala
 scala> MyModel.find(MongoDBObject("x" -> "Test"))
-res5: com.novus.salat.dao.SalatMongoCursor[com.novus.salat.test.dao.MyModel] = non-empty iterator
+res5: com.novus.salat.dao.SalatMongoCursor[model.MyModel] = non-empty iterator
 
 scala> MyModel.find(MongoDBObject("x" -> "Test")).toList
-res6: List[com.novus.salat.test.dao.MyModel] = List(MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00))
+res6: List[model.MyModel] = List(MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00))
 ```
 
 ### Find One
 
 ```scala
 scala> MyModel.findOne(MongoDBObject("x" -> "Test"))
-res10: Option[com.novus.salat.test.dao.MyModel] = Some(MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00))
+res10: Option[model.MyModel] = Some(MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00))
 ```
 
 ### Find One by ID
 
 ```scala
 scala> MyModel.findOneByID(_id)
-res4: Option[com.novus.salat.test.dao.MyModel] = Some(MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00))
+res4: Option[model.MyModel] = Some(MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00))
 ```
 
 ### Find IDs
@@ -262,8 +262,8 @@ res13: List[Int] = List(99)
 
 ```scala
 scala> MyModel.findAll()
-res14: Iterator[com.novus.salat.test.dao.MyModel] = non-empty iterator
+res14: Iterator[model.MyModel] = non-empty iterator
 
 scala> MyModel.findAll().toList  // probably a bad idea!
-res15: List[com.novus.salat.test.dao.MyModel] = List(MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00))
+res15: List[model.MyModel] = List(MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00))
 ```
