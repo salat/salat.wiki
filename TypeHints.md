@@ -46,6 +46,49 @@ flexibility is *always*.
 If you never need to use traits or abstract superclasses and always already have a grater in hand to deserialize your
 objects, you can technically *never* use type hints.  Caveat emptor.  ***We don't recommend this strategy at all!***
 
+## Always
+
+This is the default behaviour.  Just import the Salat global context to get what you want.
+
+    import com.novus.salat.global._
+
+## When necessary
+
+```scala
+package foo
+
+  import com.novus.salat._
+
+  package object when_necessary_context {
+
+    implicit val ctx = new Context {
+        val name = "When-Necessary-Context"
+
+        override val typeHintStrategy = StringTypeHintStrategy(when = TypeHintFrequency.WhenNecessary,
+            typeHint = "_t")
+
+    }
+  }
+```
+
+## Never
+
+```scala
+package bar
+
+  import com.novus.salat._
+
+  package object never_typehint_context {
+
+    implicit val ctx = new Context {
+        val name = "Never-TypeHint-Context"
+
+        override val typeHintStrategy = NeverTypeHint
+
+    }
+  }
+```
+
 # How can I globally customise type hints?
 
 See [[custom Salat context|CustomContext]] for more information.

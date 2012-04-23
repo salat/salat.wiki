@@ -32,7 +32,7 @@ everywhere you need to supply an implicit `ctx` val:
   package object custom_context {
 
     implicit val ctx = new Context {
-        val name = Some("Custom Context")
+        val name = "Custom Context"
 
         // some overrides or custom behavior
     }
@@ -56,7 +56,7 @@ Defining a context that always uses type hints, but changes the type hint field 
   val CustomTypeHint = "_t"
 
   implicit val ctx = new Context {
-      val name = Some("TestContext-Always")
+      val name = "TestContext-Always"
       override val typeHintStrategy = TypeHintStrategy(when = TypeHintFrequency.Always, typeHint = CustomTypeHint)
     }
   }
@@ -100,7 +100,7 @@ In that case, you can define a global key override in a custom context - the exa
   package object global_key_overrides {
 
     implicit val ctx = new Context {
-        val name = Some("TestContext-GlobalKeyOverrides")
+        val name = "TestContext-GlobalKeyOverrides"
     }
     // now remap away to your heart's content
     ctx.registerGlobalKeyOverride(remapThis = "id", toThisInstead = "_id")
@@ -153,7 +153,7 @@ This custom context will remap `consumed` for `Rhoda` but not for `Rhoda3`:
 
   package object per_class_key_remapping {
     implicit val ctx = new Context {
-      val name = Some("TestContext-PerClassKeyRemapping")
+      val name = "TestContext-PerClassKeyRemapping"
     }
     ctx.registerPerClassKeyOverride(classOf[Rhoda], remapThis = "consumed", toThisInstead = "fire")
   }
@@ -208,7 +208,7 @@ You can register multiple classloaders in addition to the default classloader:
   package object custom_classloader  {
 
     implicit val ctx = new Context {
-        val name = Some("Custom_Classloader")
+        val name = "Custom_Classloader"
     }
     ctx.registerClassLoader(MyCustomClassloader)
   }
@@ -224,7 +224,7 @@ Or replace the default classloader by overriding the `classLoaders` param in you
   package object custom_classloader  {
 
     implicit val ctx = new Context {
-        val name = Some("Custom_Classloader")
+        val name = "Custom_Classloader"
         classLoaders = Seq(MyCustomClassloader)
     }
   }
@@ -250,7 +250,7 @@ Assuming you need to change it, create a custom context like this:
   package object handle_my_enums_diffrent {
 
     implicit val ctx = new Context {
-      val name = Some("CustomEnumStrategy")
+      val name = "CustomEnumStrategy"
       override val defaultEnumStrategy = EnumStrategy.BY_ID
     }
   }
@@ -273,7 +273,7 @@ Assuming you need to change it, create a custom context like this:
   package object moar_precision {
 
     implicit val ctx = new Context {
-      val name = Some("MorePreciseContext")
+      val name = "MorePreciseContext"
       override val mathCtx = new MathContext(17, RoundingMode.HALF_UP)
     }
   }
