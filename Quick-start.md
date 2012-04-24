@@ -21,7 +21,7 @@ Salat 0.0.7 and 0.0.8-SNAPSHOT are available for Scala 2.8.1.
 
 #### Scala 2.9.x
 
-Salat 0.0.8-SNAPSHOT is available for Scala 2.9.0-1.
+Salat 0.0.8-SNAPSHOT is available for Scala 2.9.1.
 
 #### scalap
 
