@@ -2,9 +2,9 @@
 
 _Disclaimer:_ I don't know anything about the Play framework!  But I can try to help you if Salat doesn't work with Play.
 
-# SBT Plugin
+# Play Plugin
 
-Thanks to Leon Radley for this cool SBT plugin!
+Thanks to Leon Radley for this cool Play plugin!
 
 [leon/play-salat](https://github.com/leon/play-salat)
 
