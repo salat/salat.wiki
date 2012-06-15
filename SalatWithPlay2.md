@@ -267,3 +267,43 @@ res14: Iterator[model.MyModel] = non-empty iterator
 scala> MyModel.findAll().toList  // probably a bad idea!
 res15: List[model.MyModel] = List(MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00))
 ```
+
+# Troubleshooting
+
+If you encounter runtime exceptions like this, try creating a [[custom Salat context|CustomContext]]:
+
+```scala
+`IncompatibleClassChangeError: Class myApp.models.Event does not implement the requested interface myApp.models.Endable`
+```
+
+First, create a package object with your custom Salat context, and import that everywhere instead.
+
+```scala
+import com.novus.salat._
+import play.api._
+import play.api.Play.current
+
+package object myApp {
+  implicit val ctx = {
+    val c = new Context() {
+      val name = "Custom Context"
+    }
+    c.registerClassloader(Play.classloader)
+    c
+  }
+}
+```
+
+Then make sure to remove *everywhere* you have imported the out-of-box default Salat context:
+
+```scala
+import com.novus.salat.global._
+```
+
+and replace it with an import of your custom context:
+
+```scala
+import myApp._
+```
+
+Thanks to [[ornicar|https://github.com/ornicar]] for contributing this tip to the wiki!

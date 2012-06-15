@@ -25,7 +25,7 @@ sacrificing run time performance.
 
 ### Framework support
 
-- Using Salat with [[Play framework|SalatWithPlay]]
+- Using Salat with [[Play 2.0 framework|SalatWithPlay2]]
 
 #### Usage examples are in the specs
 
