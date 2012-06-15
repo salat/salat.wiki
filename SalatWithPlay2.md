@@ -27,7 +27,10 @@ object.
 
 - convenience methods to convert a model object
   - to and from a `DBObject`
-  - to JSON: choose between pretty output, compact output or a lift-json `JObject`
+  - JSON support
+    - to JSON: choose between pretty output, compact output or a [lift-json][lift-json] `JObject`
+    - from JSON: convert a string or a [lift-json][lift-json] `JObject` to a model object
+  - to and from a `Map[String, Any]`
 - convenience methods for CRUD operations
   - insert
   - save
@@ -52,7 +55,7 @@ It is your choice to supply the `dao` instance as a `def`, a `val`, or a `lazy v
 
 # Model companion example
 
-In the example below, we are using a `Context` provided by Salat.  If you want to use your own custom context, replace
+In the example below, we are using a `Context` provided by Salat.  If you want to use your own [[custom context|CustomContext]], replace
 `import com.novus.salat.global._` with an import for your own context.
 
 ```scala
@@ -94,21 +97,21 @@ m: model.MyModel = MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),
 
 ## Conversion convenience methods
 
-### From object to `DBObject`
+### From model object to `DBObject`
 
 ```scala
 scala> val dbo = MyModel.toDBObject(m)
 dbo: com.mongodb.casbah.Imports.DBObject = { "_typeHint" : "model.MyModel" , "_id" : { "$oid" : "4f8ce7f94cea76aefbcd1b6e"} , "x" : "Test" , "y" : 99 , "z" : [ 1.0 , 2.0 , 3.0] , "d" : { "$date" : "2012-04-17T03:48:09Z"}}
 ```
 
-### From `DBObject` to object
+### From `DBObject` to model object
 
 ```scala
 scala> MyModel.toObject(dbo)
 res2: model.MyModel = MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00)
 ```
 
-### From object to pretty JSON
+### From model object to pretty JSON
 
 ```scala
 scala> MyModel.toPrettyJson(m)
@@ -125,18 +128,66 @@ res3: String =
 }
 ```
 
-### From object to compact JSON
+### From model object to compact JSON
 
 ```scala
 scala> MyModel.toCompactJson(m)
 res4: String = {"_typeHint":"model.MyModel","_id":{"$oid":"4f8ce7f94cea76aefbcd1b6e"},"x":"Test","y":99,"z":[1.0,2.0,3.0],"d":"2012-04-17T03:48:09Z"}
 ```
 
-### From object to lift-json `JObject`
+### From model object to [lift-json][lift-json] `JObject`
 
 ```scala
 scala> MyModel.toJson(m)
 res5: net.liftweb.json.JsonAST.JObject = JObject(List(JField(_typeHint,JString(model.MyModel)), JField(_id,JObject(List(JField($oid,JString(4f8ce7f94cea76aefbcd1b6e))))), JField(x,JString(Test)), JField(y,JInt(99)), JField(z,JArray(List(JDouble(1.0), JDouble(2.0), JDouble(3.0)))), JField(d,JString(2012-04-17T03:48:09Z))))
+```
+
+### From JSON to model object
+
+```scala
+scala> val s = """{
+     |   "_typeHint":"model.MyModel",
+     |   "_id":{
+     |     "$oid":"4f8ce7f94cea76aefbcd1b6e"
+     |   },
+     |   "x":"Test",
+     |   "y":99,
+     |   "z":[1.0,2.0,3.0],
+     |   "d":"2012-04-17T03:48:09Z"
+     | }"""
+s: java.lang.String =
+{
+  "_typeHint":"model.MyModel",
+  "_id":{
+    "$oid":"4f8ce7f94cea76aefbcd1b6e"
+  },
+  "x":"Test",
+  "y":99,
+  "z":[1.0,2.0,3.0],
+  "d":"2012-04-17T03:48:09Z"
+}
+
+scala> MyModel.fromJSON(s)
+res0: model.MyModel = MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-17T03:48:09.000Z)
+```
+
+For examples of using a [lift-json][lift-json] `JObject`, refer to `ModelCompanionSpec`.
+
+## From model object to `Map[String, Any]`
+
+```scala
+scala> MyModel.toMap(m)
+res1: Map[String,Any] = Map((x,Test), (_typeHint,com.novus.salat.test.dao.MyModel), (y,99), (_id,4f8ce7f94cea76aefbcd1b6e), (z,List(1.0, 2.0, 3.0)), (d,2012-04-16T23:47:09.640-04:00))
+```
+
+## From `Map[String, Any]` to model object
+
+```scala
+scala> val m = Map("_id" -> _id, "x" -> x, "y" -> y, "z" -> z, "d" -> d)
+m: scala.collection.immutable.Map[java.lang.String,Any] = Map((x,Test), (y,99), (_id,4f8ce7f94cea76aefbcd1b6e), (z,List(1.0, 2.0, 3.0)), (d,2012-04-16T23:47:09.640-04:00))
+
+scala> MyModel.fromMap(m)
+res2: com.novus.salat.test.dao.MyModel = MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:47:09.640-04:00)
 ```
 
 ## CRUD shorthand
@@ -307,3 +358,5 @@ import myApp._
 ```
 
 Thanks to [[ornicar|https://github.com/ornicar]] for contributing this tip to the wiki!
+
+[lift-json]: https://github.com/lift/lift/tree/master/framework/lift-base/lift-json/
