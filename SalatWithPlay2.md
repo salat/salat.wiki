@@ -97,25 +97,25 @@ m: model.MyModel = MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),
 
 ## Conversion convenience methods
 
-### `DBObject`
+#### `DBObject` support
 
-#### From model object to `DBObject`
+### From model object to `DBObject`
 
 ```scala
 scala> val dbo = MyModel.toDBObject(m)
 dbo: com.mongodb.casbah.Imports.DBObject = { "_typeHint" : "model.MyModel" , "_id" : { "$oid" : "4f8ce7f94cea76aefbcd1b6e"} , "x" : "Test" , "y" : 99 , "z" : [ 1.0 , 2.0 , 3.0] , "d" : { "$date" : "2012-04-17T03:48:09Z"}}
 ```
 
-#### From `DBObject` to model object
+### From `DBObject` to model object
 
 ```scala
 scala> MyModel.toObject(dbo)
 res2: model.MyModel = MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:48:09.640-04:00)
 ```
 
-### JSON
+#### JSON support
 
-#### From model object to pretty JSON
+### From model object to pretty JSON
 
 ```scala
 scala> MyModel.toPrettyJson(m)
@@ -132,21 +132,21 @@ res3: String =
 }
 ```
 
-#### From model object to compact JSON
+### From model object to compact JSON
 
 ```scala
 scala> MyModel.toCompactJson(m)
 res4: String = {"_typeHint":"model.MyModel","_id":{"$oid":"4f8ce7f94cea76aefbcd1b6e"},"x":"Test","y":99,"z":[1.0,2.0,3.0],"d":"2012-04-17T03:48:09Z"}
 ```
 
-#### From model object to [lift-json][lift-json] `JObject`
+### From model object to [lift-json][lift-json] `JObject`
 
 ```scala
 scala> MyModel.toJson(m)
 res5: net.liftweb.json.JsonAST.JObject = JObject(List(JField(_typeHint,JString(model.MyModel)), JField(_id,JObject(List(JField($oid,JString(4f8ce7f94cea76aefbcd1b6e))))), JField(x,JString(Test)), JField(y,JInt(99)), JField(z,JArray(List(JDouble(1.0), JDouble(2.0), JDouble(3.0)))), JField(d,JString(2012-04-17T03:48:09Z))))
 ```
 
-#### From JSON to model object
+### From JSON to model object
 
 ```scala
 scala> val s = """{
@@ -177,16 +177,16 @@ res0: model.MyModel = MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.
 
 For examples of using a [lift-json][lift-json] `JObject`, refer to `ModelCompanionSpec`.
 
-### Maps
+#### Map support
 
-#### From model object to `Map[String, Any]`
+### From model object to `Map[String, Any]`
 
 ```scala
 scala> MyModel.toMap(m)
 res1: Map[String,Any] = Map((x,Test), (_typeHint,com.novus.salat.test.dao.MyModel), (y,99), (_id,4f8ce7f94cea76aefbcd1b6e), (z,List(1.0, 2.0, 3.0)), (d,2012-04-16T23:47:09.640-04:00))
 ```
 
-#### From `Map[String, Any]` to model object
+### From `Map[String, Any]` to model object
 
 ```scala
 scala> val m = Map("_id" -> _id, "x" -> x, "y" -> y, "z" -> z, "d" -> d)
