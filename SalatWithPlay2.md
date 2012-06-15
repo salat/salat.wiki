@@ -187,7 +187,7 @@ scala> val m = Map("_id" -> _id, "x" -> x, "y" -> y, "z" -> z, "d" -> d)
 m: scala.collection.immutable.Map[java.lang.String,Any] = Map((x,Test), (y,99), (_id,4f8ce7f94cea76aefbcd1b6e), (z,List(1.0, 2.0, 3.0)), (d,2012-04-16T23:47:09.640-04:00))
 
 scala> MyModel.fromMap(m)
-res2: com.novus.salat.test.dao.MyModel = MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:47:09.640-04:00)
+res2: model.MyModel = MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(1.0, 2.0, 3.0),2012-04-16T23:47:09.640-04:00)
 ```
 
 ## CRUD shorthand
