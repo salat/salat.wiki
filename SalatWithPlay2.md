@@ -327,6 +327,17 @@ res15: List[model.MyModel] = List(MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(
 
 # Troubleshooting
 
+- first, restart
+- second, clean and then restart
+- third, try using `ModelCompanion`
+- as a last resort, you can brute force the issue by calling `Context#clearAllGraters()` to `GlobalSettings#onStart`
+
+## ClassCastException
+
+Make sure that all your DAOs are declared as `val` in `ModelCompanion` implementations.
+
+## IncompatibleClassChangeError
+
 If you encounter runtime exceptions like this, try creating a [[custom Salat context|CustomContext]]:
 
 ```scala
