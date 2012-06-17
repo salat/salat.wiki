@@ -330,7 +330,7 @@ res15: List[model.MyModel] = List(MyModel(4f8ce7f94cea76aefbcd1b6e,Test,99,List(
 - first, restart
 - second, clean and then restart
 - third, try using `ModelCompanion`
-- as a last resort, you can brute force the issue by calling `Context#clearAllGraters()` to `GlobalSettings#onStart`
+- as a last resort, you can brute force the issue by adding a call to `Context#clearAllGraters()` in `GlobalSettings#onStart`
 
 ## ClassCastException
 
