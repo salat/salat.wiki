@@ -341,7 +341,7 @@ Make sure that all your DAOs are declared as `val` in `ModelCompanion` implement
 If you encounter runtime exceptions like this, try creating a [[custom Salat context|CustomContext]]:
 
 ```scala
-`IncompatibleClassChangeError: Class myApp.models.Event does not implement the requested interface myApp.models.Endable`
+IncompatibleClassChangeError: Class myApp.models.Event does not implement the requested interface myApp.models.Endable
 ```
 
 First, create a package object with your custom Salat context, and import that everywhere instead.
