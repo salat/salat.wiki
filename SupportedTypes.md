@@ -15,9 +15,14 @@ Salat provides built-in support for serializing and deserializing:
 
 Any supported type is also supported as an ``Option``.
 
+However, `Options` containing collections are *not* supported.  If you are trying to compensate for some sort of JSON issue,
+please see Salat's [[JSON|JSON]] support.
+
 ### Collections
 
 See [[collection support|Collections]] for a complete list of supported collection types.
+
+Arrays are *not* currently supported.
 
 Maps are represented as ``DBObject``; all other collections turn into ``DBList``.
 
