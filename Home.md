@@ -22,6 +22,7 @@ sacrificing run time performance.
 - All about [[type hinting|TypeHints]]
 - Salat support for [[Scala enums|Enums]]
 - Do you need a [[custom Salat context|CustomContext]]?
+- [[JSON support|JSON]]
 
 ### Framework support
 
