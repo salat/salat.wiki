@@ -11,14 +11,20 @@ Salat provides built-in support for serializing and deserializing:
 - Options
 - collections
 
-### Options
+## Options
 
-Any supported type is also supported as an ``Option``.
+Any supported type *except* collections are also supported as an ``Option``.
 
-However, `Options` containing collections are *not* supported.  If you are trying to compensate for some sort of JSON issue,
-please see Salat's [[JSON|JSON]] support.
+### Instead of an `Option` that contains a collection...
 
-### Collections
+- Did you try using a default argument?
+    - Is it a `List`?  Use `Nil`.
+    - For anything else, use an empty instance of the collection - `Seq.empty`, `Map.empty`, etc.
+- Stop denormalizing the relationship into your model object.  Instead, create a [[projection|SalatDAO]] on a [[parent-child relationship|ChildCollection]].
+- Are you contorting your model to compensate for a JSON library which doesn't support default arguments?  Try using Salat's
+[[JSON|JSON]] support instead.
+
+## Collections
 
 See [[collection support|Collections]] for a complete list of supported collection types.
 
