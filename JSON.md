@@ -60,7 +60,7 @@ package object context {
 
 Use the following setup in `sbt console`:
 
-``scala
+```scala
 scala> import com.novus.salat._
 import com.novus.salat._
 
