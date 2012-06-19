@@ -192,9 +192,13 @@ package object never_typehint_context {
 
 Salat supplies the following options for handling dates in JSON:
 -  `StringDateStrategy` - supply a custom format and output dates to a string field
+    - defaults to [ISO8601] format with UTC time zone
 -  `TimestampDateStrategy` - outputs dates as a unix timestamp
 - `StrictJSONDateStrategy` - output dates as an object containing a unix timestamp
 - implement `JSONDateStrategy` to produce a custom date serialization
+
+Time zone defaults to `DateTimeZone.UTC`.  To use a different time zone, declare it explicitly: the examples show how to
+use `US/Eastern` instead of `UTC`.
 
 ### Sample JSON context
 
@@ -213,7 +217,7 @@ package object context2 {
       val name = "json-test-context2"
       override val typeHintStrategy = StringTypeHintStrategy(when = TypeHintFrequency.WhenNecessary,
         typeHint = "_t")
-      override val jsonConfig = JSONConfig(dateStrategy = TimestampDateStrategy)
+      override val jsonConfig = JSONConfig(dateStrategy = TimestampDateStrategy(zone = DateTimeZone.forID("US/Eastern")))
     }
 }
 ```
@@ -234,3 +238,4 @@ res0: String =
 ```
 
 [lift-json]: https://github.com/lift/lift/tree/master/framework/lift-base/lift-json/
+[ISO8601]: http://www.w3.org/TR/NOTE-datetime
