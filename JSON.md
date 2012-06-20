@@ -191,13 +191,19 @@ package object never_typehint_context {
 ## Date Support
 
 Salat supplies the following options for handling dates in JSON:
--  `StringDateStrategy` - supply a custom format and output dates to a string field
-    - defaults to [ISO8601] format with UTC time zone
--  `TimestampDateStrategy` - outputs dates as a unix timestamp
-- `StrictJSONDateStrategy` - output dates as an object containing a unix timestamp
+-  `StringDateStrategy`
+    - serializes dates as strings according to a custom format
+    - defaults to [ISO8601] format with UTC time zone for serializing and deserializing dates
+-  `TimestampDateStrategy`
+    - serializes dates as a unix timestamp
+    - deserializes to `Date` or `DateTime` using supplied time zone
+    - defaults to UTC time zone when deserializing dates
+- `StrictJSONDateStrategy`
+    - output dates as an object `$date` as the key and a timestamp as the value
+    - defaults to UTC time zone when deserializing dates
 - implement `JSONDateStrategy` to produce a custom date serialization
 
-Time zone defaults to `DateTimeZone.UTC`.  To use a different time zone, declare it explicitly: the examples show how to
+Time zone defaults to `DateTimeZone.UTC`.  To use a different time zone, explicitly supply it: the examples show how to
 use `US/Eastern` instead of `UTC`.
 
 ### Sample JSON context
@@ -239,3 +245,4 @@ res0: String =
 
 [lift-json]: https://github.com/lift/lift/tree/master/framework/lift-base/lift-json/
 [ISO8601]: http://www.w3.org/TR/NOTE-datetime
+[10gen-json]: http://www.mongodb.org/display/DOCS/Mongo+Extended+JSON
