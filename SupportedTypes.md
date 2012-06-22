@@ -6,14 +6,14 @@ Salat provides built-in support for serializing and deserializing:
 
 - case classes
 - embedded case classes
-- embedded case classes typed to a trait or abstract superclass annotated with ``@Salat`` - see [[traits and abstract superclasses with Salat|Traits]] for details.
+- embedded case classes typed to a trait or abstract superclass annotated with `@Salat` - see [[traits and abstract superclasses with Salat|Traits]] for details.
 - [[Scala enums|Enums]]
 - Options
 - collections
 
 ## Options
 
-Any supported type *except* collections are also supported as an ``Option``.
+Any supported type *except* collections are also supported as an `Option`.
 
 ### Instead of an `Option` that contains a collection...
 
@@ -30,7 +30,7 @@ See [[collection support|Collections]] for a complete list of supported collecti
 
 Arrays are *not* currently supported.
 
-Maps are represented as ``DBObject``; all other collections turn into ``DBList``.
+Maps are represented as `DBObject`; all other collections turn into `DBList`.
 
 ## BSON support
 
@@ -51,7 +51,7 @@ Make sure that Casbah's BSON encoding hooks are in scope:
 
 ### DateTime support
 
-``org.joda.time.DateTime`` support requires registering Casbah's DateTime encoding hook in addition to Casbah's other conversion helpers:
+`org.joda.time.DateTime` support requires registering Casbah's DateTime encoding hook in addition to Casbah's other conversion helpers:
 
     com.mongodb.casbah.commons.conversions.scala.RegisterJodaTimeConversionHelpers()
 
@@ -59,26 +59,28 @@ Make sure that Casbah's BSON encoding hooks are in scope:
 
 Salat provides support for converting the following types to something BSON serializes natively:
 
-- ``Char`` is serialized as ``String``
-- ``Float`` is serialized as ``Double``
-- ``BigDecimal`` is serialized as ``Double``
+- `Char` is serialized as `String`
+- `Float` is serialized as `Double`
+- `BigDecimal` is serialized as `Double`
     - precision and rounding mode are preserved - see the section on BigDecimal handling in [[custom Salat contexts|CustomContext]] for details.
-- ``BigInt`` is serialized as ``Long``
+- `BigInt` is serialized as `Long`
 
 
 # Support your own types
 
 You can support other types by creating custom BSON hooks.
 
-Refer to ``com.mongodb.casbah.commons.conversions.scala.JodaDateTimeHelpers`` to get started.
+Refer to `com.mongodb.casbah.commons.conversions.scala.JodaDateTimeHelpers` to get started.
 
 # Unsupported types
 
 - Nested inner classes (as used in Cake pattern)
 - A class typed at the top-level to a trait or an abstract superclass
-- ``com.mongodb.DBRef``
+- `com.mongodb.DBRef`
 - Any type of Map whose key is not a String
-    - any type of map whose key is a String containing ``.`` or ``$``
+    - any type of map whose key is a String containing `.` or `$`
+- type aliases
+- varargs
 
 # Troubleshooting serialization problems
 
@@ -88,6 +90,6 @@ This means that your object can be serialized but you will encounter an exceptio
 This is actually good news because the Salat exception should give you everything you need to post on the mailing list
 and get the problem fixed.
 
-First, update to the latest snapshot of ``salat-core`` and try again.
+First, update to the latest snapshot of `salat-core` and try again.
 
 If that doesn't fix the problem, post to the mailing list.
