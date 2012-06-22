@@ -6,7 +6,7 @@ Introduced with 0.0.8-SNAPSHOT, Salat's JSON support leverages [lift-json] to cl
 
 Simplicity.  Flexibility.  Consistency.
 
-- provide JSON serialization that is consistent with `DBObject` behaviour while being customisable for JSON-specific concerns
+- provide JSON serialization that is consistent with `DBObject` behaviour while being customizable for JSON-specific concerns
 - avoid model contortions like `Option` parameters that contain boolean values, maps, or collections
 - avoid "double entry" annotations, where your model is annotated once for Salat and once for another JSON library
 
