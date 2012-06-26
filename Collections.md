@@ -8,9 +8,9 @@ Salat 0.0.7 and below support the following collections:
 - List
 - Seq
 
-## Salat 0.0.8-SNAPSHOT
+## Salat 0.0.8
 
-Salat 0.0.8-SNAPSHOT supports the following collection types:
+Salat 0.0.8 supports the following collection types:
 
 - Map
   - scala.collection.Map[String, _]
@@ -39,7 +39,11 @@ Salat 0.0.8-SNAPSHOT supports the following collection types:
 
 ### What about arrays?
 
-Not yet.  And maybe not any time soon.
+Not yet.  It's in an experimental branch while I try to consider:
+- deserialization must preserve original order
+- what happens to null or None entries during serialization?
+- multi-dimensional arrays
+- arrays of Option[_] or collections - what class manifest to use?  How is this represented in the pickled Scala signature?
 
 ### What are some other possible candidates for Salat collection support?
 
