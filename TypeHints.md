@@ -33,8 +33,8 @@ But you can control this by using a custom context.
 
 Salat supports the following type hinting strategies:
 
-- always
-- "When necessary"
+- always (verbose but good for testing)
+- "When necessary" (default)
 - never (not recommended!)
 
 Type hints are necessary when you need to support using `@Salat` with a field or collection typed to a trait or an abstract
@@ -48,11 +48,7 @@ objects, you can technically *never* use type hints.  Caveat emptor.  ***We don'
 
 ## Always
 
-This is the default behaviour.  Just import the Salat global context to get what you want.
-
-    import com.novus.salat.global._
-
-## When necessary
+You can choose the type hint here.  Salat now defaults to "_t" but for compatibility with pre-1.9.0 data, use "_typeHint".
 
 ```scala
 package foo
@@ -64,12 +60,18 @@ package foo
     implicit val ctx = new Context {
         val name = "When-Necessary-Context"
 
-        override val typeHintStrategy = StringTypeHintStrategy(when = TypeHintFrequency.WhenNecessary,
-            typeHint = "_t")
+        override val typeHintStrategy = StringTypeHintStrategy(when = TypeHintFrequency.Always,
+            typeHint = "_typeHint")
 
     }
   }
 ```
+
+## When necessary
+
+This is the default behaviour.  Just import the Salat global context to get what you want.
+
+    import com.novus.salat.global._
 
 ## Never
 
