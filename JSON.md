@@ -118,14 +118,14 @@ b: List[Product with model.Baltimore] = List(Casablanca(4fe5f9ef4cea1c9d3216fe5a
 
 ```scala
 scala> grater[Amsterdam].toJSON(a)
-res0: net.liftweb.json.package.JObject = JObject(List(JField(_id,JObject(List(JField($oid,JString(4fdf3bc2c89cd58b22f27811))))), JField(s,JString(Hello)), JField(i,JInt(99)), JField(d,JDouble(3.14)), JField(b,JBool(false)), JField(dt,JString(2011-12-28T19:37:56.008Z))))
+res0: org.json4s.JsonAST.JObject = JObject(List(JField(_id,JObject(List(JField($oid,JString(4fdf3bc2c89cd58b22f27811))))), JField(s,JString(Hello)), JField(i,JInt(99)), JField(d,JDouble(3.14)), JField(b,JBool(false)), JField(dt,JString(2011-12-28T19:37:56.008Z))))
 ```
 
 ## `JArray`
 
 ```scala
 scala> grater[Baltimore].toJSONArray(b)
-res1: net.liftweb.json.package.JArray = JArray(List(JObject(List(JField(_t,JString(model.Casablanca)), JField(_id,JString(4fe5f9ef4cea1c9d3216fe5a)), JField(s,JString(c)))), JObject(List(JField(_t,JString(model.Denmark)), JField(_id,JString(4fe5f9ef4cea1c9d3216fe5b)), JField(s,JString(d)), JField(d,JDouble(1.618))))))
+res1: org.json4s.JsonAST.JArray = JArray(List(JObject(List(JField(_t,JString(model.Casablanca)), JField(_id,JString(4fe5f9ef4cea1c9d3216fe5a)), JField(s,JString(c)))), JObject(List(JField(_t,JString(model.Denmark)), JField(_id,JString(4fe5f9ef4cea1c9d3216fe5b)), JField(s,JString(d)), JField(d,JDouble(1.618))))))
 ```
 
 
@@ -187,7 +187,7 @@ scala> a_* == a
 res0: Boolean = true
 
 scala> val arr = grater[Baltimore].toJSONArray(b)
-arr: net.liftweb.json.package.JArray = JArray(List(JObject(List(JField(_t,JString(model.Casablanca)), JField(_id,JString(4fe5f9ef4cea1c9d3216fe5a)), JField(s,JString(c)))), JObject(List(JField(_t,JString(model.Denmark)), JField(_id,JString(4fe5f9ef4cea1c9d3216fe5b)), JField(s,JString(d)), JField(d,JDouble(1.618))))))
+arr: org.json4s.JsonAST.JArray = JArray(List(JObject(List(JField(_t,JString(model.Casablanca)), JField(_id,JString(4fe5f9ef4cea1c9d3216fe5a)), JField(s,JString(c)))), JObject(List(JField(_t,JString(model.Denmark)), JField(_id,JString(4fe5f9ef4cea1c9d3216fe5b)), JField(s,JString(d)), JField(d,JDouble(1.618))))))
 
 scala> val b_* = grater[Baltimore].fromJSONArray(arr)
 b_*: List[model.Baltimore] = List(Casablanca(4fe5f9ef4cea1c9d3216fe5a,c), Denmark(4fe5f9ef4cea1c9d3216fe5b,d,1.618))
