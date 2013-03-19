@@ -1,6 +1,6 @@
 # JSON
 
-Introduced with 0.0.8-SNAPSHOT, Salat's JSON support leverages [lift-json] to cleanly move between JSON and your model objects.
+Introduced with 0.0.8-SNAPSHOT, Salat's JSON support leverages [json4s] to cleanly move between JSON and your model objects.
 
 ## Goals
 
@@ -375,6 +375,6 @@ res0: String =
 
 Implement `JSONDateStrategy` to produce a custom date serialization.
 
-[lift-json]: https://github.com/lift/lift/tree/master/framework/lift-base/lift-json/
+[json4s]: http://json4s.org/
 [ISO8601]: http://www.w3.org/TR/NOTE-datetime
 [10gen-json]: http://www.mongodb.org/display/DOCS/Mongo+Extended+JSON
