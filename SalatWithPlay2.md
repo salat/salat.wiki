@@ -356,7 +356,7 @@ package object myApp {
     val c = new Context() {
       val name = "Custom Context"
     }
-    c.registerClassloader(Play.classloader)
+    c.registerClassLoader(Play.classloader)
     c
   }
 }
