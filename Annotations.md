@@ -77,6 +77,8 @@ You can use `@Persist` on a `val`, `var` or `lazy val`.
 
 But it gets better: you can also use `@Persist` in an immediate trait or abstract superclass.  Mix and match.
 
+`@Persist` only serializes: it does not deserialize.  There is not currently a way to deserialize a value outside the constructor.
+
 # `@Ignore`
 
 If, for whatever reason, you are passing something into your case class constructor that you don't want to serialize,
