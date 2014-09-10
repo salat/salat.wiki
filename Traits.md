@@ -1,17 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
-
-- [Traits and abstract superclasses](#traits-and-abstract-superclasses)
-  - [Under the hood](#under-the-hood)
-- [Compare and contrast](#compare-and-contrast)
-  - [Without traits](#without-traits)
-  - [With traits](#with-traits)
-- [With abstract superclasses](#with-abstract-superclasses)
-- [Collection support](#collection-support)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 # Traits and abstract superclasses
 
 With one easy extra step, Salat can handle fields and collections typed to a trait or an abstract superclass.
