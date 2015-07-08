@@ -1,5 +1,12 @@
 # Collection support
 
+## Not supported
+
+- collections parameterized to other collections, for instance `Seq[Seq[Foo]]`
+- maps whose key is not a `String`
+- maps whose value is an `Option` or a collection
+- Arrays
+
 ## Salat <= 0.0.7
 
 Salat 0.0.7 and below support the following collections:
