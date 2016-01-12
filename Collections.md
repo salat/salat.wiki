@@ -36,7 +36,7 @@ Salat 0.0.8 supports the following collection types:
   - scala.collection.mutable.Buffer
   - scala.collection.mutable.ArrayBuffer
 - Vector
-- Seq
+- IndexedSeq
   - scala.collection.IndexedSeq
   - scala.collection.mutable.IndexedSeq
   - scala.collection.immutable.IndexedSeq
