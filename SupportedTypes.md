@@ -79,6 +79,7 @@ Refer to `com.mongodb.casbah.commons.conversions.scala.JodaDateTimeHelpers` to g
 - `com.mongodb.DBRef`
 - Any type of Map whose key is not a String
     - any type of map whose key is a String containing `.` or `$`
+- Either
 - type aliases
 - varargs
 
