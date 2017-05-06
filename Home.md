@@ -33,3 +33,7 @@ sacrificing run time performance.
 We do try to keep the documentation up to date.  But you can *never* go wrong by looking at our specs in
 `salat/salat-core/src/test/scala/com/novus/salat/test/`.
 
+### Where can I find help?
+
+Post to our discussion group at [[http://groups.google.com/group/scala-salat/]]
+
